@@ -19,12 +19,45 @@ jobs:
           python-version: '3.13'
       - name: Install
         run: python -m pip install . pytest
+      - name: Install packet tools
+        run: |
+          if ! command -v tshark >/dev/null || ! command -v tcpdump >/dev/null; then
+            sudo apt-get update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark tcpdump
+          fi
       - name: Test
         run: python -m pytest -q
       - name: Measure Cloudflare resolver
-        run: pqdnssec probe --resolver 1.1.1.1 --output evidence/github-actions.json
+        run: |
+          mkdir -p evidence
+          sudo tcpdump -i any -nn -s 0 -w evidence/github-actions.pcap 'host 1.1.1.1 and port 53' >/dev/null 2>&1 &
+          capture_pid=$!
+          trap 'sudo kill -INT "$capture_pid" 2>/dev/null || true; wait "$capture_pid" || true; sudo chown "$USER" evidence/github-actions.pcap 2>/dev/null || true' EXIT
+          sleep 1
+          pqdnssec probe --resolver 1.1.1.1 --output evidence/github-actions.json
       - name: Save analysis
         run: pqdnssec analyze evidence/github-actions.json --format json > evidence/report.json
+      - name: Import client-side PCAP
+        run: |
+          pqdnssec import-pcap evidence/github-actions.pcap --vantage client \
+            --clock-source github-runner-system-clock --output evidence/pcap-events.json
+      - name: Require usable measurement evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path('evidence/report.json').read_text())
+          pcap = json.loads(Path('evidence/pcap-events.json').read_text())
+          assert not report['warnings'], report['warnings']
+          assert set(report['cases']) == {
+              'valid_pq', 'invalid_pq', 'downgrade', 'upgrade', 'invalid_alg13'
+          }
+          assert 'consistent' in report['findings']['pq_validation']
+          assert 'PQ-required' in report['findings']['downgrade']
+          assert pcap['events'] and pcap['transactions']
+          assert {'udp', 'tcp'} <= {event['transport'] for event in pcap['events']}
+          PY
       - name: Upload measurement evidence
         if: always()
         uses: actions/upload-artifact@v7

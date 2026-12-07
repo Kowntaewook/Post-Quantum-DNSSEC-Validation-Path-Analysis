@@ -1,0 +1,4 @@
+Nov 14 22:13:20 msg="Question" subsystem="syncres" level="0" tid="4" ts="1700000000.050" mtid="1" proto="tcp" qname="valid.mldsa44.dnstest.dev" qtype="A" remote="192.0.2.1:53001"
+Nov 14 22:13:20 msg="Answer" subsystem="syncres" level="0" tid="4" ts="1700000000.070" mtid="1" proto="tcp" qname="valid.mldsa44.dnstest.dev" qtype="A" rcode="0" remote="192.0.2.1:53001" validationState="Secure" into-packetcache="1"
+Nov 14 22:13:23 msg="Answer" subsystem="syncres" level="0" tid="4" ts="1700000003.000" mtid="2" proto="tcp" qname="valid.mldsa44.dnstest.dev" qtype="A" rcode="2" remote="192.0.2.1:53001" validationState="Bogus"
+unparsed diagnostic line

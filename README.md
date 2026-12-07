@@ -57,12 +57,54 @@ Cache state, resolver logs, a controlled authoritative zone, and trusted
 network capture are needed for stronger incident attribution. `timeline`
 reports observed transitions without assigning a cause.
 It also compares a fingerprint of DS, DNSKEY, and RRSIG record content while
-ignoring TTL changes caused by normal caching. The first version examines
-the test-zone delegation and answer records; it does not reconstruct the
-entire chain from the DNS root or ingest resolver-internal logs or PCAP files.
+ignoring TTL changes caused by normal caching. The active probe examines
+the test-zone delegation and answer records. The PCAP and log importers below
+add packet and reported-resolver observations; none of these commands yet
+reconstructs the full validated chain from the DNS root.
 
 This tool queries test zones controlled by another party; their contents can
 change. Always retain the captured evidence when presenting a result.
 One external-runner capture is archived in `measurements/` with a source run
 and SHA-256 manifest. Its test replays the original DNS wire evidence; it
 does not claim that the same results will hold at a later time.
+
+## Import a packet capture
+
+Install Wireshark's `tshark` command, then import a plaintext DNS PCAP or
+PCAPNG file:
+
+```sh
+pqdnssec import-pcap capture.pcapng --vantage client --clock-source system-ntp \
+  --clock-uncertainty-ms 10 --output evidence/capture-events.json
+```
+
+The importer uses TShark's TCP/DNS reassembly and retains every dissected DNS
+message's wire bytes, hash, packet frame references, 5-tuple, original and
+UTC-normalized timestamps, and source PCAP hash. It links a response to a
+query only when the endpoints, transport, DNS ID, question, and time agree;
+multiple candidates remain ambiguous. A possible UDP-to-TCP retry is a time
+correlation, not a proven client action. A TCP DNS timestamp is the frame in
+which reassembly completed. If earlier segment frames are unavailable,
+`first_frame_at_utc` is null. `--clock-offset-ms` is an explicit correction
+added to the capture host's timestamp; unknown clock uncertainty remains
+unknown. Client-side captures cannot expose a remote resolver's cache or
+internal DNSSEC decision. DNS over TLS and HTTPS is outside this importer.
+
+For a controlled PowerDNS Recursor, import its structured `Question` and
+`Answer` log lines and correlate them with a client or downstream PCAP:
+
+```sh
+pqdnssec import-recursor-log recursor.log --resolver-id lab-1 \
+  --resolver-address 127.0.0.1 --resolver-version 5.5.0-beta \
+  --clock-source system-ntp --output evidence/recursor-events.json
+pqdnssec join evidence/capture-events.json evidence/recursor-events.json \
+  --output evidence/joined.json
+```
+
+The adapter follows [PowerDNS's documented structured log format](https://doc.powerdns.com/recursor/running.html#logging-details-of-queries-and-answers).
+It retains every raw line, including lines it cannot parse. The joined
+timeline shows matched and ambiguous observations plus successive per-answer
+validation-state reports for the same client IP. These are not persistent
+zone-state or cache transitions. A reported `Secure` state is not an
+independent signature check. A missing trace does not prove a cache hit;
+PowerDNS may answer from its packet cache without producing that trace.

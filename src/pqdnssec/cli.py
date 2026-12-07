@@ -10,7 +10,10 @@ import tempfile
 from pathlib import Path
 
 from .analysis import analyze_capture, timeline
+from .forensics import join_evidence
+from .pcap import import_pcap
 from .probe import CASES, capture
+from .recursor_log import import_recursor_log
 
 
 def _read_json(path: str) -> dict:
@@ -70,6 +73,28 @@ def main(argv: list[str] | None = None) -> int:
     compare = commands.add_parser("timeline", help="show changed observations across captures")
     compare.add_argument("evidence", nargs="+", help="two or more evidence files")
     compare.add_argument("--format", choices=("text", "json"), default="text")
+    pcap = commands.add_parser("import-pcap", help="import plaintext DNS events from a PCAP")
+    pcap.add_argument("pcap")
+    pcap.add_argument("--vantage", required=True, help="where packets were captured")
+    pcap.add_argument("--clock-source", required=True, help="capture host clock provenance")
+    pcap.add_argument("--clock-offset-ms", type=float, default=0)
+    pcap.add_argument("--clock-uncertainty-ms", type=float)
+    pcap.add_argument("--tshark", default="tshark")
+    pcap.add_argument("--output", required=True)
+    recursor = commands.add_parser("import-recursor-log", help="import PowerDNS Recursor structured logs")
+    recursor.add_argument("log")
+    recursor.add_argument("--resolver-id", required=True)
+    recursor.add_argument("--resolver-address", required=True)
+    recursor.add_argument("--resolver-version", required=True)
+    recursor.add_argument("--clock-source", required=True)
+    recursor.add_argument("--clock-offset-ms", type=float, default=0)
+    recursor.add_argument("--clock-uncertainty-ms", type=float)
+    recursor.add_argument("--output", required=True)
+    join = commands.add_parser("join", help="correlate PCAP replies with Recursor answer logs")
+    join.add_argument("pcap_events")
+    join.add_argument("recursor_events")
+    join.add_argument("--window-ms", type=float, default=1000)
+    join.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "probe":
@@ -79,6 +104,41 @@ def main(argv: list[str] | None = None) -> int:
             report = analyze_capture(evidence)
         elif args.command == "analyze":
             report = analyze_capture(_read_json(args.evidence))
+        elif args.command == "import-pcap":
+            imported = import_pcap(
+                args.pcap,
+                args.vantage,
+                args.clock_source,
+                args.clock_offset_ms,
+                args.clock_uncertainty_ms,
+                args.tshark,
+            )
+            _write_json(args.output, imported)
+            print(
+                f"Imported {len(imported['events'])} DNS messages and "
+                f"{len(imported['transactions'])} matched transactions: {args.output}"
+            )
+            return 0
+        elif args.command == "import-recursor-log":
+            imported = import_recursor_log(
+                args.log,
+                args.resolver_id,
+                args.resolver_address,
+                args.resolver_version,
+                args.clock_source,
+                args.clock_offset_ms,
+                args.clock_uncertainty_ms,
+            )
+            _write_json(args.output, imported)
+            print(f"Imported {len(imported['events'])} log events: {args.output}")
+            return 0
+        elif args.command == "join":
+            result = join_evidence(
+                _read_json(args.pcap_events), _read_json(args.recursor_events), args.window_ms
+            )
+            _write_json(args.output, result)
+            print(f"Joined {len(result['links'])} Recursor answers: {args.output}")
+            return 0
         else:
             if len(args.evidence) < 2:
                 parser.error("timeline requires at least two evidence files")
