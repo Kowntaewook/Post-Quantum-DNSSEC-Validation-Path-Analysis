@@ -52,6 +52,7 @@ def test_authority_udp_truncates_large_pq_answer_and_tcp_preserves_it(tmp_path):
     assert len(tcp_wire) > 1232
     events = [json.loads(line) for line in events_path.read_text().splitlines()]
     assert [event["transport"] for event in events] == ["udp", "tcp"]
+    assert all(event["qname"] == name and event["qtype"] == "A" for event in events)
     assert all(base64.b64decode(event["response_wire_b64"]) in (udp_wire, tcp_wire)
                and hashlib.sha256(base64.b64decode(event["response_wire_b64"])).hexdigest()
                == event["response_sha256"] for event in events)
@@ -67,3 +68,18 @@ def test_authority_dnskey_rrset_contains_both_algorithms(tmp_path):
     assert {key.algorithm for key in keys} == {13, 18}
     assert {signature.algorithm for signature in signatures} == {13, 18}
     assert len(fixture["dsrecords"]) == 2
+
+
+def test_authority_proves_child_ds_absence(tmp_path):
+    fixture, records = build_fixture(AT)
+    authority = Authority(records, tmp_path / "events.jsonl")
+    name = fixture["cases"]["expired_classical_bad_pq"]["qname"]
+    query = dns.message.make_query(name, "DS", want_dnssec=True, payload=1232,
+                                   flags=0)
+    response = dns.message.from_wire(authority.answer(query.to_wire(), "tcp",
+                                                      ("127.0.0.1", 50003)))
+    assert not response.answer
+    assert {rrset.rdtype for rrset in response.authority} == {
+        dns.rdatatype.SOA, dns.rdatatype.NSEC, dns.rdatatype.RRSIG
+    }
+    assert response.flags & dns.flags.AA

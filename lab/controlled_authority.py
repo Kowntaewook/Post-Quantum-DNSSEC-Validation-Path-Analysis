@@ -73,10 +73,11 @@ def build_fixture(now: int | None = None) -> tuple[dict, dict]:
     ])
     records = {(ZONE, dns.rdatatype.DNSKEY): (dnskeys, key_signatures)}
     nameserver = dns.name.from_text("ns." + ZONE.to_text())
+    soa = dns.rrset.from_text(ZONE, TTL, "IN", "SOA",
+                              f"{nameserver} hostmaster.{ZONE} 1 3600 600 86400 60")
     for rrset in (
         dns.rrset.from_text(ZONE, TTL, "IN", "NS", nameserver.to_text()),
-        dns.rrset.from_text(ZONE, TTL, "IN", "SOA",
-                            f"{nameserver} hostmaster.{ZONE} 1 3600 600 86400 60"),
+        soa,
         dns.rrset.from_text(nameserver, TTL, "IN", "A", ADDRESS),
     ):
         signatures = dns.rrset.from_rdata_list(rrset.name, TTL, [
@@ -94,6 +95,19 @@ def build_fixture(now: int | None = None) -> tuple[dict, dict]:
             _signature(answer, pq_private, pq_key, pq_condition, now),
         ])
         records[(name, dns.rdatatype.A)] = (answer, signatures)
+        # If validation cannot find a valid A signature, Recursor checks for a
+        # delegation cut at this owner. Prove that no DS exists here so the
+        # original signature failure can be classified as Bogus.
+        nsec = dns.rrset.from_text(name, TTL, "IN", "NSEC",
+                                   f"zzzz.{ZONE} A RRSIG NSEC")
+        nsec_signatures = dns.rrset.from_rdata_list(name, TTL, [
+            dns.dnssec.sign(nsec, private, ZONE, key, inception=now - 60,
+                            expiration=now + 3600, verify=True)
+            for private, key in ((classic_private, classic_key), (pq_private, pq_key))
+        ])
+        soa_rrset, soa_signatures = records[(ZONE, dns.rdatatype.SOA)]
+        records[(name, dns.rdatatype.DS)] = (None, (soa_rrset, soa_signatures,
+                                                   nsec, nsec_signatures))
         cases[case_id] = {"qname": name.to_text(),
                           "expected_signatures": {"13": classic_condition, "18": pq_condition},
                           "answer": encode_rrset(answer), "rrsig": encode_rrset(signatures)}
@@ -126,6 +140,10 @@ class Authority:
         match = (self.records.get((question.name, question.rdtype)) if question is not None else None)
         if match is None:
             response.set_rcode(dns.rcode.REFUSED)
+        elif match[0] is None:
+            response.authority.append(match[1][0])
+            if request.ednsflags & dns.flags.DO:
+                response.authority.extend(match[1][1:])
         else:
             response.answer.append(match[0])
             if request.ednsflags & dns.flags.DO:
@@ -139,8 +157,8 @@ class Authority:
         event = {
             "observed_at_utc": datetime.now(timezone.utc).isoformat(),
             "transport": transport, "peer": [str(peer[0]), int(peer[1])],
-            "qname": question.name.to_text() if question else None,
-            "qtype": dns.rdatatype.to_text(question.rdtype) if question else None,
+            "qname": question.name.to_text() if question is not None else None,
+            "qtype": dns.rdatatype.to_text(question.rdtype) if question is not None else None,
             "rd": bool(request.flags & dns.flags.RD),
             "do": bool(request.ednsflags & dns.flags.DO),
             "rcode": dns.rcode.to_text(response.rcode()),
