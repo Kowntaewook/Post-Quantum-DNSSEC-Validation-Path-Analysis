@@ -25,12 +25,17 @@ set `DO=1` and advertise a 1232-byte EDNS UDP payload. A truncated UDP reply
 triggers a TCP retry. A UDP error also triggers TCP, with the error preserved
 as a separate event. Use `--case downgrade` to select a single test case,
 `--timeout` to change the per-attempt deadline, or `--port` for a local lab.
+`probe` refuses to overwrite an existing evidence file; use a new path for
+each run. A single selected case cannot establish policy findings that need
+the other control cases.
 
 The JSON evidence contains the original query and response wire bytes in
 Base64, SHA-256 digests, timestamps, response flags, EDEs, relevant RRsets,
 byte counts, and transport attempts. `analyze` checks the stored bytes and
 re-parses them before issuing findings. The digests detect accidental changes
 to the stored bytes; they do not authenticate who created the file.
+The analyzer also reads schema 1 captures made by the first draft version,
+reconstructing the newly required signer information from their raw wire bytes.
 Responses lacking expected recursive-resolver flags are marked inconclusive;
 this can expose DNS interception or a query sent to the wrong endpoint.
 

@@ -61,6 +61,7 @@ def summarize_wire(wire: bytes) -> dict:
                         algorithm=rdata.algorithm,
                         key_tag=rdata.key_tag,
                         covers=dns.rdatatype.to_text(rdata.type_covered),
+                        signer=rdata.signer.to_text(),
                         inception=rdata.inception,
                         expiration=rdata.expiration,
                     )
@@ -128,16 +129,19 @@ def _attempt(wire: bytes, resolver: str, port: int, timeout: float, transport: s
     result = {"transport": transport, "started_at": started_at}
     try:
         response_wire = exchange(wire, resolver, port, timeout, transport)
-        response = summarize_wire(response_wire)
-        request = dns.message.from_wire(wire)
-        if response["id"] != request.id:
-            raise ValueError("response ID does not match the query")
         result.update(
             response_b64=base64.b64encode(response_wire).decode("ascii"),
             response_sha256=hashlib.sha256(response_wire).hexdigest(),
             response_bytes=len(response_wire),
-            response=response,
         )
+        response = summarize_wire(response_wire)
+        result["response"] = response
+        request = dns.message.from_wire(wire)
+        reply = dns.message.from_wire(response_wire)
+        if response["id"] != request.id:
+            raise ValueError("response ID does not match the query")
+        if not (reply.flags & dns.flags.QR) or reply.question != request.question:
+            raise ValueError("response QR flag or question does not match the query")
     except (OSError, ValueError, dns.exception.DNSException) as error:
         result["error"] = f"{type(error).__name__}: {error}"
     result["elapsed_ms"] = round((time.monotonic() - start) * 1000, 2)
@@ -190,7 +194,7 @@ def capture(resolver: str, port: int = 53, timeout: float = 3.0, case_ids=None) 
             observation.update(case_id=case_id, kind=kind)
             observations.append(observation)
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "captured_at": captured_at,
         "resolver": resolver,
         "port": port,

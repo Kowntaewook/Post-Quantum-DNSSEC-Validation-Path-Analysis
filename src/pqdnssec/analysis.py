@@ -34,7 +34,8 @@ def _decode_checked(encoded: str, digest: str, label: str) -> bytes:
 
 def verify_capture(capture: dict) -> None:
     """Detect malformed or inconsistent captures before deriving any conclusion."""
-    if capture.get("schema_version") != 1:
+    version = capture.get("schema_version")
+    if version not in (1, 2):
         raise ValueError("unsupported evidence schema version")
     if not isinstance(capture.get("observations"), list):
         raise ValueError("observations must be a list")
@@ -72,20 +73,31 @@ def verify_capture(capture: dict) -> None:
             raise ValueError(f"{label}: unexpected transport sequence")
         for attempt_number, attempt in enumerate(attempts):
             item = f"{label} attempt {attempt_number}"
-            if "error" in attempt:
-                if "response_b64" in attempt:
-                    raise ValueError(f"{item}: error attempt also has a response")
+            if "response_b64" not in attempt:
+                if "error" not in attempt:
+                    raise ValueError(f"{item}: missing response and error")
                 continue
             wire = _decode_checked(attempt["response_b64"], attempt["response_sha256"], item)
+            if attempt.get("response_bytes") != len(wire):
+                raise ValueError(f"{item}: response byte count mismatch")
+            if "response" in attempt:
+                extracted = summarize_wire(wire)
+                if version == 1:
+                    for rrset in extracted["rrsets"]:
+                        if rrset["type"] == "RRSIG":
+                            for record in rrset["records"]:
+                                record.pop("signer", None)
+                if attempt["response"] != extracted:
+                    raise ValueError(f"{item}: extracted fields differ from the wire")
+            if "error" in attempt:
+                continue
             parsed = dns.message.from_wire(wire)
             if parsed.id != query.id or not (parsed.flags & dns.flags.QR):
                 raise ValueError(f"{item}: response ID or QR flag mismatch")
             if parsed.question != query.question:
                 raise ValueError(f"{item}: response question mismatch")
-            if attempt.get("response_bytes") != len(wire):
-                raise ValueError(f"{item}: response byte count mismatch")
-            if attempt.get("response") != summarize_wire(wire):
-                raise ValueError(f"{item}: extracted fields differ from the wire")
+            if "response" not in attempt:
+                raise ValueError(f"{item}: parsed response is missing")
         if len(attempts) == 2 and not (
             attempts[0].get("error") or attempts[0]["response"]["tc"]
         ):
@@ -98,7 +110,11 @@ def _final_response(observation: dict | None) -> dict | None:
     last = observation["attempts"][-1]
     if "error" in last or last["response"]["tc"]:
         return None
-    return last["response"]
+    return summarize_wire(base64.b64decode(last["response_b64"]))
+
+
+def _same_dns_name(left: str, right: str) -> bool:
+    return dns.name.from_text(left).canonicalize() == dns.name.from_text(right).canonicalize()
 
 
 def _records(
@@ -111,7 +127,7 @@ def _records(
         for rrset in response["rrsets"]
         if rrset["section"] == section
         and rrset["type"] == rrtype
-        and (name is None or rrset["name"] == name)
+        and (name is None or _same_dns_name(rrset["name"], name))
         for record in rrset["records"]
     ]
 
@@ -125,12 +141,14 @@ def _candidate_algorithms(case: dict[str, dict]) -> list[int]:
     dnskey_response = _final_response(case.get("dnskey_evidence"))
     keys = _records(dnskey_response, "DNSKEY", name=zone)
     key_signatures = [
-        r for r in _records(dnskey_response, "RRSIG", name=zone) if r["covers"] == "DNSKEY"
+        r
+        for r in _records(dnskey_response, "RRSIG", name=zone)
+        if r["covers"] == "DNSKEY" and _same_dns_name(r["signer"], zone)
     ]
     answer_signatures = [
         r
         for r in _records(_final_response(case.get("answer_evidence")), "RRSIG", name=zone)
-        if r["covers"] == "A"
+        if r["covers"] == "A" and _same_dns_name(r["signer"], zone)
     ]
     owner_wire = dns.name.from_text(zone).canonicalize().to_wire()
     digests = {1: "sha1", 2: "sha256", 4: "sha384"}
@@ -232,32 +250,63 @@ def analyze_capture(capture: dict) -> dict:
         case = cases.get(case_id)
         return bool(case and case["rcode"] == rcode and (ad is None or case["ad"] is ad))
 
-    baseline = not warnings and is_status("invalid_alg13", "SERVFAIL")
+    def has_a_with_signatures(case_id: str, kind: str, algorithms: set[int]) -> bool:
+        observation = grouped.get(case_id, {}).get(kind)
+        response = _final_response(observation)
+        if response is None or response["rcode"] != "NOERROR":
+            return False
+        if "RA" not in response["flags"] or "AA" in response["flags"]:
+            return False
+        name = CASES[case_id]
+        if not _records(response, "A", name=name):
+            return False
+        signatures = {
+            record["algorithm"]
+            for record in _records(response, "RRSIG", name=name)
+            if record["covers"] == "A" and _same_dns_name(record["signer"], name)
+        }
+        return algorithms <= signatures
+
+    baseline = (
+        not warnings
+        and is_status("invalid_alg13", "SERVFAIL")
+        and has_a_with_signatures("invalid_alg13", "answer_evidence", {13})
+    )
     pq_supported = (
         baseline
         and is_status("valid_pq", "NOERROR", True)
+        and has_a_with_signatures("valid_pq", "validator", {18})
         and is_status("invalid_pq", "SERVFAIL")
+        and has_a_with_signatures("invalid_pq", "answer_evidence", {18})
     )
     if pq_supported:
-        pq_finding = "ML-DSA-44 validation behavior established by controls"
+        pq_finding = "ML-DSA-44 validation behavior is consistent with published test-zone controls"
     elif warnings:
         pq_finding = "inconclusive: responses do not look like recursive-resolver replies"
+    elif "invalid_alg13" not in cases:
+        pq_finding = "inconclusive: classical DNSSEC validation control was not run"
     elif not baseline:
-        pq_finding = "inconclusive: classical DNSSEC validation control did not pass"
+        pq_finding = "inconclusive: classical DNSSEC control response or CD=1 data was insufficient"
     else:
-        pq_finding = "inconclusive: post-quantum controls did not establish validation"
+        pq_finding = "inconclusive: post-quantum control response or CD=1 data was insufficient"
     if not pq_supported:
-        downgrade = "inconclusive: post-quantum validation was not established"
+        downgrade = "inconclusive: post-quantum controls were not established"
+    elif not has_a_with_signatures("downgrade", "answer_evidence", {13, 18}):
+        downgrade = "inconclusive: downgrade zone CD=1 data was unavailable or changed"
     elif is_status("downgrade", "SERVFAIL"):
-        downgrade = "PQ-required policy observed for the downgrade test zone"
-    elif is_status("downgrade", "NOERROR", True):
-        downgrade = "authenticated classical fallback observed for the downgrade test zone"
+        downgrade = "SERVFAIL is consistent with PQ-required policy for the published downgrade test zone"
+    elif is_status("downgrade", "NOERROR", True) and has_a_with_signatures(
+        "downgrade", "validator", {13}
+    ):
+        downgrade = "response is consistent with authenticated classical fallback"
     else:
         downgrade = "inconclusive: downgrade response was not authenticated or available"
     upgrade = (
-        "PQ path accepted in the upgrade test zone"
-        if pq_supported and is_status("upgrade", "NOERROR", True)
-        else "inconclusive or not accepted"
+        "response is consistent with PQ path acceptance in the upgrade test zone"
+        if pq_supported
+        and is_status("upgrade", "NOERROR", True)
+        and has_a_with_signatures("upgrade", "validator", {18})
+        else "inconclusive: upgrade response or A/RRSIG evidence was insufficient"
     )
     return {
         "captured_at": capture.get("captured_at"),

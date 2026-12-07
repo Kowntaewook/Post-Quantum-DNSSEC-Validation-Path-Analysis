@@ -26,7 +26,7 @@ def _write_json(path: str, value: dict) -> None:
         with os.fdopen(descriptor, "w", encoding="utf-8") as output:
             json.dump(value, output, ensure_ascii=False, indent=2)
             output.write("\n")
-        os.replace(temporary, target)
+        os.link(temporary, target)
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
@@ -74,9 +74,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "probe":
             evidence = capture(args.resolver, args.port, args.timeout, args.cases)
-            report = analyze_capture(evidence)
             _write_json(args.output, evidence)
             print(f"Evidence saved: {args.output}", file=sys.stderr)
+            report = analyze_capture(evidence)
         elif args.command == "analyze":
             report = analyze_capture(_read_json(args.evidence))
         else:

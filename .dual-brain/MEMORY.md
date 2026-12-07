@@ -1,0 +1,12 @@
+# Project Memory
+
+## Hot Memory
+
+- [decision][refs:1][last_referenced:2026-12-07][last_verified:2026-12-07] Treat a negative test zone's `SERVFAIL` as policy evidence only when the controls pass and its `CD=1` query returns an A answer with the expected RRSIG algorithms. Otherwise report inconclusive; even a matching result is only consistent with the published test-zone behavior, not proof of the resolver's internal path. Evidence: `src/pqdnssec/analysis.py`, `tests/test_probe_analysis.py`, and https://dnstest.dev/post-quantum/.
+- [decision][refs:1][last_referenced:2026-12-07][last_verified:2026-12-07] Preserve received DNS wire bytes even for malformed or mismatched replies, never overwrite an existing evidence file, and keep schema 1 captures replayable from raw bytes. Evidence: `src/pqdnssec/probe.py`, `src/pqdnssec/cli.py`, `src/pqdnssec/analysis.py`, and `tests/test_probe_analysis.py`.
+
+## Warm Memory
+
+## Cold Memory
+
+## Archived Decisions
