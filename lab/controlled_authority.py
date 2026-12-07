@@ -152,6 +152,8 @@ class Authority:
         full_wire = response.to_wire(max_size=65535)
         if transport == "udp" and len(full_wire) > limit:
             response.answer.clear()
+            response.authority.clear()
+            response.additional.clear()
             response.flags |= dns.flags.TC
             full_wire = response.to_wire()
         event = {

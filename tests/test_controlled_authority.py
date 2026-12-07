@@ -76,6 +76,10 @@ def test_authority_proves_child_ds_absence(tmp_path):
     name = fixture["cases"]["expired_classical_bad_pq"]["qname"]
     query = dns.message.make_query(name, "DS", want_dnssec=True, payload=1232,
                                    flags=0)
+    udp = dns.message.from_wire(authority.answer(query.to_wire(), "udp",
+                                                 ("127.0.0.1", 50003)))
+    assert udp.flags & dns.flags.TC
+    assert not udp.authority
     response = dns.message.from_wire(authority.answer(query.to_wire(), "tcp",
                                                       ("127.0.0.1", 50003)))
     assert not response.answer
