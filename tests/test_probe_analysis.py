@@ -103,7 +103,7 @@ def test_policy_findings_and_replay(monkeypatch):
     monkeypatch.setattr("pqdnssec.probe.exchange", _fake_exchange(fallback=True))
     second = capture("127.0.0.1")
     second["captured_at"] = "2099-01-01T00:00:00+00:00"
-    assert "classical fallback" in analyze_capture(second)["findings"]["downgrade"]
+    assert "expected any-valid-path control" in analyze_capture(second)["findings"]["downgrade"]
     changes = timeline([evidence, second])
     assert [event["case_id"] for event in changes] == ["downgrade"]
 
@@ -183,7 +183,7 @@ def test_cli_capture_and_offline_analysis(monkeypatch, tmp_path, capsys):
     assert len(json.loads(evidence_path.read_text())["observations"]) == 20
     capsys.readouterr()
     assert main(["analyze", str(evidence_path)]) == 0
-    assert "consistent with PQ-required policy" in capsys.readouterr().out
+    assert "stricter local PQ-required policy" in capsys.readouterr().out
 
 
 def test_cli_refuses_to_overwrite_evidence(monkeypatch, tmp_path, capsys):

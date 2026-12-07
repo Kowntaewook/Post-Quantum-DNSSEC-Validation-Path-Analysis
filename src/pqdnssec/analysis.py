@@ -294,15 +294,17 @@ def analyze_capture(capture: dict) -> dict:
     elif not has_a_with_signatures("downgrade", "answer_evidence", {13, 18}):
         downgrade = "inconclusive: downgrade zone CD=1 data was unavailable or changed"
     elif is_status("downgrade", "SERVFAIL"):
-        downgrade = "SERVFAIL is consistent with PQ-required policy for the published downgrade test zone"
+        downgrade = ("observed SERVFAIL is compatible with a stricter local PQ-required policy; "
+                     "the output alone does not establish that policy")
     elif is_status("downgrade", "NOERROR", True) and has_a_with_signatures(
         "downgrade", "validator", {13}
     ):
-        downgrade = "response is consistent with authenticated classical fallback"
+        downgrade = ("NOERROR AD is the expected any-valid-path control result when the "
+                     "classical signature is valid; it does not reveal internal key choice")
     else:
         downgrade = "inconclusive: downgrade response was not authenticated or available"
     upgrade = (
-        "response is consistent with PQ path acceptance in the upgrade test zone"
+        "NOERROR AD is the expected any-valid-path control result when the PQ signature is valid"
         if pq_supported
         and is_status("upgrade", "NOERROR", True)
         and has_a_with_signatures("upgrade", "validator", {18})

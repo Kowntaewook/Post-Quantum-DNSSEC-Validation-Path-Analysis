@@ -6,7 +6,7 @@ on:
       mode:
         description: Measurement to run
         type: choice
-        options: [cloudflare, recursor]
+        options: [cloudflare, recursor, recursor-direct, recursor-controlled]
         default: cloudflare
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   verify-and-measure:
-    if: inputs.mode != 'recursor'
+    if: inputs.mode == 'cloudflare'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -102,5 +102,53 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: recursor-lab-evidence
+          path: evidence/
+          if-no-files-found: warn
+
+  recursor-direct-lab:
+    if: inputs.mode == 'recursor-direct'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install analysis and packet tools
+        run: |
+          python -m pip install .
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark tcpdump
+      - name: Run direct iterative experiment
+        run: bash lab/run_recursor_direct.sh
+      - name: Upload raw and derived evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: recursor-direct-evidence
+          path: evidence/
+          if-no-files-found: warn
+
+  recursor-controlled-lab:
+    if: inputs.mode == 'recursor-controlled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install analysis and packet tools
+        run: |
+          python -m pip install .
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark tcpdump
+      - name: Run controlled mixed-algorithm experiment
+        run: bash lab/run_controlled_lab.sh
+      - name: Upload raw and derived evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: recursor-controlled-evidence
           path: evidence/
           if-no-files-found: warn

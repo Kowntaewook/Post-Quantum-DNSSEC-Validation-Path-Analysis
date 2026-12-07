@@ -1,0 +1,146 @@
+{
+  "kind": "direct-iterative-recursor-assessment",
+  "schema_version": 1,
+  "checks": {
+    "no_recursive_forwarder_configured": true,
+    "packet_and_nsec_cache_controls_configured": true,
+    "recursor_and_pq_available": true,
+    "five_public_controls": true,
+    "independent_chain_and_signatures": true,
+    "direct_authoritative_signed_answers": true,
+    "repeat_fetch_after_subtree_wipe": true,
+    "bogus_log_joined_to_client_servfail": true,
+    "trace_recorded": true
+  },
+  "cache_counter_changes": {
+    "first": {
+      "packetcache-hits": 0,
+      "cache-hits": 1,
+      "all-outqueries": 18,
+      "dnssec-validations": 2
+    },
+    "repeat": {
+      "packetcache-hits": 0,
+      "cache-hits": 0,
+      "all-outqueries": 19,
+      "dnssec-validations": 1
+    }
+  },
+  "cache_wipes": {
+    "before": "wiped 0 records, 0 negative records, 0 packets",
+    "after-first": "wiped 9 records, 0 negative records, 0 packets"
+  },
+  "repeat_phases": {
+    "first": {
+      "rcode": "NOERROR",
+      "ad": true,
+      "rrsig_algorithms": [
+        18
+      ],
+      "query_sha256": "bf329a05d9445685fb3bbbfb8657130a8edac5cc7c69d1214a1ff54beef9c62b"
+    },
+    "repeat": {
+      "rcode": "NOERROR",
+      "ad": true,
+      "rrsig_algorithms": [
+        18
+      ],
+      "query_sha256": "78c28d7ef3578120b1930c36ddc9764d94412728fad9197c9decc22f7c459ddf"
+    }
+  },
+  "authoritative_signed_pairs": {
+    "valid_pq": [
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:24:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:28:0",
+        "authority_ip": "108.162.193.122"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:76:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:80:0",
+        "authority_ip": "108.162.192.131"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:127:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:131:0",
+        "authority_ip": "173.245.58.131"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:180:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:184:0",
+        "authority_ip": "108.162.192.131"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:237:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:241:0",
+        "authority_ip": "172.64.33.122"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:301:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:305:0",
+        "authority_ip": "173.245.58.131"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:375:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:381:0",
+        "authority_ip": "172.64.33.122"
+      }
+    ],
+    "invalid_pq": [
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:512:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:516:0",
+        "authority_ip": "172.64.32.131"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:591:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:594:0",
+        "authority_ip": "172.64.32.131"
+      },
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:649:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:654:0",
+        "authority_ip": "173.245.58.131"
+      }
+    ],
+    "invalid_alg13": [
+      {
+        "query_event_id": "pcap:9671bb5dbfb1f2c6:1548:0",
+        "response_event_id": "pcap:9671bb5dbfb1f2c6:1549:0",
+        "authority_ip": "173.245.59.122"
+      }
+    ]
+  },
+  "upstream_destinations": [
+    "108.162.192.131",
+    "108.162.192.71",
+    "108.162.193.122",
+    "108.162.193.221",
+    "162.159.0.33",
+    "162.159.1.33",
+    "162.159.3.11",
+    "162.159.5.6",
+    "168.63.129.16",
+    "172.64.32.131",
+    "172.64.32.71",
+    "172.64.33.122",
+    "172.64.33.221",
+    "173.245.58.131",
+    "173.245.58.71",
+    "173.245.59.122",
+    "173.245.59.221",
+    "192.42.93.30",
+    "198.97.190.53",
+    "216.239.34.105",
+    "216.239.38.105",
+    "216.239.60.105"
+  ],
+  "client_packet_events": 134,
+  "upstream_packet_events": 605,
+  "joined_links": 67,
+  "limits": [
+    "No recursive forwarder is configured; matched upstream RD=0/AA=1 pairs and multiple destinations support direct authoritative resolution.",
+    "The packet cache is disabled; the dnstest.dev record-cache subtree is wiped between probes. Ancestor records and internal memoization may remain cached.",
+    "Mixed-zone acceptance is the expected RFC 6840 any-valid-path behavior; these observations do not reveal signature evaluation order."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source_run": "https://github.com/Kowntaewook/Post-Quantum-DNSSEC-Validation-Path-Analysis/actions/runs/47754123582",
+  "source_commit": "a9fbb871976676ea3e0e06bc80594ab6eef3b0ad",
+  "artifact_id": 16031232002,
+  "artifact_sha256": "216993cc88847be13a88f28327dd81c3a195ed7d2bb3fd62f04ce4c6540c33be",
+  "capture_vantage": "GitHub Actions runner; local client, Recursor, and controlled authoritative server",
+  "clock_source": "github-runner-system-clock",
+  "resolver": "127.0.0.1:5300",
+  "authority": "127.0.0.1:5301",
+  "cache_control": "packet cache disabled; mixed.pqdnssec.test subtree wiped before each probe",
+  "files": {
+    "assessment.json": {
+      "sha256": "32e4cc8c0e338eb08cd922e5eea411d9309f13f66ea1ad80dc7ffc0eb1221f90",
+      "bytes": 5957
+    },
+    "authority-events.jsonl": {
+      "sha256": "8cc5a1e1d640c35ca6f1ca38b8f53f4e54045f56e0011590f92781dd04ea1c7c",
+      "bytes": 145539
+    },
+    "authority-pcap-events.json": {
+      "sha256": "02b7df3f1cc72bc82c42d98f7e16811eac85960a6bcbcbed5e3794975cc37218",
+      "bytes": 423120
+    },
+    "authority-tcpdump.log": {
+      "sha256": "168d5612cc1075145e159bf9886316fc20485a663c558590c3d9cc4e91834ba0",
+      "bytes": 164
+    },
+    "authority.log": {
+      "sha256": "8ddf489d48e26679ecafa83e5d9f5fbaf0a86b38b67d042588340034483672eb",
+      "bytes": 1085
+    },
+    "authority.pcap": {
+      "sha256": "c90b65124ccdbbdffbe5d93b6ee103c6d39999f067f47d1df83e8fe972910bbf",
+      "bytes": 101112
+    },
+    "client-events.json": {
+      "sha256": "d2cfe8b3d747e4dff5d65df7fd297287d6832d23ecaa47aed3872f18090a985f",
+      "bytes": 117934
+    },
+    "client-probe.json": {
+      "sha256": "c595016021ad508263b9030f66723bdb0bdca8aeef1aabfd321bee6b0a626e4f",
+      "bytes": 85765
+    },
+    "client-tcpdump.log": {
+      "sha256": "9ec9f41188c2f9da2efa814758b5d5203503d8e52b26805ee50c2b5ad8b61ca3",
+      "bytes": 164
+    },
+    "client.pcap": {
+      "sha256": "c5c6f730dfd488a97e2976c92c0cd1231e51294e0dec09373e04462d1468d894",
+      "bytes": 31272
+    },
+    "container-id.txt": {
+      "sha256": "2b31aace1938cc669b846f45e1037943d097650885d85ec5c04a1f2c983a5217",
+      "bytes": 65
+    },
+    "dnssec-algorithms.txt": {
+      "sha256": "1995086f87ffa26c42ac9e06b5c43c09255c0de2c98663d7f212ce382a19d4e5",
+      "bytes": 101
+    },
+    "docker-pull.txt": {
+      "sha256": "63f28bce260859981e42d23bcae51068729467221f8f63fc6be1d567d052293f",
+      "bytes": 1506
+    },
+    "joined.json": {
+      "sha256": "b7388d2c215d926585f1b46db9005467ba2a0913eb9c6d14b376637f61d5b1d1",
+      "bytes": 47639
+    },
+    "recursor-log-events.json": {
+      "sha256": "29c7ff811ab85f715307a88068086a60fc85d3d8ad91a782313c2426c3baf142",
+      "bytes": 127070
+    },
+    "recursor-ping.txt": {
+      "sha256": "fe3915121dfaf948e04fe4f1b50fe49e11517434abf6d55736ab0fb7165cda26",
+      "bytes": 49
+    },
+    "recursor-version.txt": {
+      "sha256": "62c05ce9a075cd247d18efc64d2d2cfc10e5c84d60cb12bf28774bd026605d81",
+      "bytes": 10
+    },
+    "recursor.log": {
+      "sha256": "39fdfd8be08ce060c794a4095f54ac8eb2475d1b0eb10ad9932f6eacd2b68289",
+      "bytes": 27286
+    },
+    "recursor.yml": {
+      "sha256": "8a41ffb2bcea33dcd48a6aeceed2314e3082c8ff8637eeaf207ff24161aa45fd",
+      "bytes": 666
+    },
+    "stats-after.txt": {
+      "sha256": "015af8e6af98e8842486c578cee94f1adc7577d380e14c33140c73923dfba604",
+      "bytes": 5083
+    },
+    "stats-before.txt": {
+      "sha256": "9852165363beed8eef8a80604d00e23647cec6a0523d87d2f67a883a9fd9e2af",
+      "bytes": 5069
+    },
+    "trace-command.txt": {
+      "sha256": "692d351852c9df3ddc64471c225ab54465d41304366bd1139165e27c8fb03278",
+      "bytes": 12
+    },
+    "trace-stop.txt": {
+      "sha256": "e56d9b0f3d58e0ba65ff7816c11da896a5b4da5ecf46d65cabed6b48ae8cb5dd",
+      "bytes": 24
+    },
+    "trace.log": {
+      "sha256": "1201af0e18ae6fbce3595481a455166ff935dcdb0140b977eb7aa2a60e29935c",
+      "bytes": 450237
+    },
+    "trust-anchors.txt": {
+      "sha256": "18c37de403b4bfd720614aeb1ba97872380576eec1bbf45ca9a7e83c49c13145",
+      "bytes": 358
+    },
+    "zone.json": {
+      "sha256": "38f0c07c6cf79d88801884f8a786d0382b9484633163afd4d9fe88306a678682",
+      "bytes": 26903
+    }
+  }
+}

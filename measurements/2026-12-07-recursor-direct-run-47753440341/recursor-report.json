@@ -1,0 +1,161 @@
+{
+  "captured_at": "2026-12-07T05:03:44.670+00:00",
+  "resolver": "127.0.0.1",
+  "cases": {
+    "valid_pq": {
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "observed": "NOERROR AD",
+      "rcode": "NOERROR",
+      "ad": true,
+      "candidate_algorithms": [
+        18
+      ],
+      "rrset_fingerprint_sha256": "0ab88b524b6cee8de094c1dd447cf5d4bc52f5216a79330ba81e0806373318f1"
+    },
+    "invalid_pq": {
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "observed": "SERVFAIL",
+      "rcode": "SERVFAIL",
+      "ad": false,
+      "candidate_algorithms": [
+        18
+      ],
+      "rrset_fingerprint_sha256": "7ff68fa13392b31ca01aaba494dc1921d9fc024a1ad85e71f03209850edcafdb"
+    },
+    "downgrade": {
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "observed": "NOERROR AD",
+      "rcode": "NOERROR",
+      "ad": true,
+      "candidate_algorithms": [
+        13,
+        18
+      ],
+      "rrset_fingerprint_sha256": "ca12a3aad0ba66eddf6e818f4cf31e60144e9c1bcddbcc52aabb570ee656790f"
+    },
+    "upgrade": {
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "observed": "NOERROR AD",
+      "rcode": "NOERROR",
+      "ad": true,
+      "candidate_algorithms": [
+        13,
+        18
+      ],
+      "rrset_fingerprint_sha256": "65bbc9a7fd0e80790f3f3b23fcf7ef1a4596b4f96079868364cf99d113277668"
+    },
+    "invalid_alg13": {
+      "qname": "invalid.alg13.dnstest.dev.",
+      "observed": "SERVFAIL",
+      "rcode": "SERVFAIL",
+      "ad": false,
+      "candidate_algorithms": [
+        13
+      ],
+      "rrset_fingerprint_sha256": "84defa024b781ec10a16744028fe1451782d4199b10db76196dfb3538f5f3e6d"
+    }
+  },
+  "transport_events": [
+    {
+      "case_id": "valid_pq",
+      "kind": "validator",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "valid_pq",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "valid_pq",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "valid_pq",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "invalid_pq",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "invalid_pq",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "invalid_pq",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "downgrade",
+      "kind": "validator",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "downgrade",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "downgrade",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "downgrade",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "validator",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    }
+  ],
+  "warnings": [],
+  "findings": {
+    "pq_validation": "ML-DSA-44 validation behavior is consistent with published test-zone controls",
+    "downgrade": "NOERROR AD is the expected any-valid-path control result when the classical signature is valid; it does not reveal internal key choice",
+    "upgrade": "NOERROR AD is the expected any-valid-path control result when the PQ signature is valid"
+  },
+  "limits": [
+    "Candidate algorithms are structural links, not cryptographic signature verification.",
+    "AD and RCODE show resolver output; wire evidence does not reveal the internal path chosen.",
+    "A resolver's cache, local policy and network interception may affect observed behavior."
+  ]
+}

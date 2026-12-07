@@ -1,0 +1,22 @@
+# Public-zone run: use Recursor's root hints and contact authoritative servers directly.
+incoming:
+  listen:
+    - 127.0.0.1:5300
+  allow_from:
+    - 127.0.0.1/32
+
+packetcache:
+  disable: true
+
+dnssec:
+  validation: validate
+  log_bogus: true
+  max_rrsigs_per_record: 8
+  aggressive_nsec_cache_size: 0
+  x_dnssec_names:
+    - dnstest.dev
+
+logging:
+  quiet: false
+  loglevel: 6
+  structured_logging: true
