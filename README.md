@@ -63,3 +63,6 @@ entire chain from the DNS root or ingest resolver-internal logs or PCAP files.
 
 This tool queries test zones controlled by another party; their contents can
 change. Always retain the captured evidence when presenting a result.
+One external-runner capture is archived in `measurements/` with a source run
+and SHA-256 manifest. Its test replays the original DNS wire evidence; it
+does not claim that the same results will hold at a later time.
