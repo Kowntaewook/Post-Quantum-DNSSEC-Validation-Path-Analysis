@@ -6,8 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "pqdnssec-path-analysis"
 version = "0.1.0"
 description = "Evidence-based analysis of post-quantum DNSSEC resolver behavior"
-requires-python = ">=3.10"
-dependencies = ["dnspython>=2.8,<3"]
+requires-python = ">=3.11"
+dependencies = ["dnspython[dnssec]>=2.9.2,<3"]
 
 [project.scripts]
 pqdnssec = "pqdnssec.cli:main"

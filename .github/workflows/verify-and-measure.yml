@@ -30,11 +30,12 @@ jobs:
       - name: Measure Cloudflare resolver
         run: |
           mkdir -p evidence
-          sudo tcpdump -i any -nn -s 0 -w evidence/github-actions.pcap 'host 1.1.1.1 and port 53' >/dev/null 2>&1 &
+          sudo tcpdump -U -i any -nn -s 0 -w evidence/github-actions.pcap 'host 1.1.1.1 and port 53' >evidence/tcpdump.log 2>&1 &
           capture_pid=$!
-          trap 'sudo kill -INT "$capture_pid" 2>/dev/null || true; wait "$capture_pid" || true; sudo chown "$USER" evidence/github-actions.pcap 2>/dev/null || true' EXIT
-          sleep 1
+          trap 'sudo pkill -INT -x tcpdump 2>/dev/null || true; wait "$capture_pid" || true; sudo chown "$USER" evidence/github-actions.pcap evidence/tcpdump.log 2>/dev/null || true' EXIT
+          sleep 2
           pqdnssec probe --resolver 1.1.1.1 --output evidence/github-actions.json
+          sleep 2
       - name: Save analysis
         run: pqdnssec analyze evidence/github-actions.json --format json > evidence/report.json
       - name: Import client-side PCAP

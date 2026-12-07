@@ -8,7 +8,8 @@ policy, transport fallback, and changes over time.
 
 ## Quick start
 
-Requires Python 3.10 or newer.
+Requires Python 3.11 or newer. ML-DSA-44 signature validation uses
+`dnspython` 2.9.2 or newer and its `cryptography` DNSSEC extra.
 
 ```sh
 python3 -m venv .venv
