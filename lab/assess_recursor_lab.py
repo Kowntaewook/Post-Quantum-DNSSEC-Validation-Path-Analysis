@@ -43,27 +43,50 @@ def phase_result(directory, phase):
             "query_sha256": observation["query_sha256"]}
 
 
-def upstream_control(events, qname, algorithm):
-    relevant = [event for event in events if event.get("qname") == qname and event.get("qtype") == "A"]
-    queries = []
-    for event in relevant:
-        if event.get("is_response") or event["dst_ip"] != "1.1.1.1":
+def upstream_control(capture, qname, algorithm):
+    by_id = {event["event_id"]: event for event in capture["events"]}
+    pairs = []
+    for reply in capture["events"]:
+        if (not reply.get("is_response") or reply.get("qname") != qname
+                or reply.get("qtype") != "A" or reply["src_ip"] != "1.1.1.1"):
             continue
-        wire = base64.b64decode(event["dns_wire_b64"], validate=True)
-        message = dns.message.from_wire(wire)
-        if (message.flags & dns.flags.CD) and (message.ednsflags & dns.flags.DO):
-            queries.append(event["event_id"])
-    replies = []
-    for event in relevant:
-        if not event.get("is_response") or event["src_ip"] != "1.1.1.1":
+        summary = reply["dns_summary"]
+        answer_rrsets = [rrset for rrset in summary["rrsets"]
+                         if rrset["section"] == "answer" and rrset["name"].lower() == qname.lower()]
+        has_a = any(rrset["type"] == "A" for rrset in answer_rrsets)
+        has_sig = any(record["algorithm"] == algorithm and record["covers"] == "A"
+                      for rrset in answer_rrsets if rrset["type"] == "RRSIG"
+                      for record in rrset["records"])
+        if summary["rcode"] != "NOERROR" or not (has_a and has_sig):
             continue
-        summary = event["dns_summary"]
-        types = {rrset["type"] for rrset in summary["rrsets"]}
-        algorithms = {record["algorithm"] for rrset in summary["rrsets"]
-                      if rrset["type"] == "RRSIG" for record in rrset["records"]}
-        if summary["rcode"] == "NOERROR" and {"A", "RRSIG"} <= types and algorithm in algorithms:
-            replies.append(event["event_id"])
-    return {"cd_do_query_event_ids": queries, "raw_signed_answer_event_ids": replies}
+        correlation = reply.get("correlation", {})
+        query_ids = ([correlation["query_event_id"]] if correlation.get("status") == "matched"
+                     else correlation.get("query_event_ids", []) if correlation.get("status") == "ambiguous"
+                     else [])
+        for query_id in query_ids:
+            query = by_id[query_id]
+            if query.get("qname") != qname or query.get("qtype") != "A" or query["dst_ip"] != "1.1.1.1":
+                continue
+            wire = base64.b64decode(query["dns_wire_b64"], validate=True)
+            message = dns.message.from_wire(wire)
+            if (message.flags & dns.flags.CD) and (message.ednsflags & dns.flags.DO):
+                pairs.append({"query_event_id": query_id, "response_event_id": reply["event_id"],
+                              "correlation_status": correlation["status"]})
+    return {"correlated_cd_do_raw_signed_pairs": pairs}
+
+
+def coherent_bogus_servfail_names(joined, log, client):
+    log_by_id = {event["event_id"]: event for event in log["events"]}
+    client_by_id = {event["event_id"]: event for event in client["events"]}
+    return {
+        log_by_id[link["log_event_id"]]["qname"]
+        for link in joined["links"] if link["status"] == "matched"
+        and log_by_id[link["log_event_id"]]["message"] == "Answer"
+        and (log_by_id[link["log_event_id"]].get("validation_state_reported") or "").startswith("Bogus")
+        and log_by_id[link["log_event_id"]]["rcode"] == "NOERROR"
+        and client_by_id[link["pcap_event_id"]]["dns_summary"]["rcode"] == "SERVFAIL"
+        and link.get("rcode_comparison", {}).get("same") is False
+    }
 
 
 def assess(directory: Path):
@@ -87,8 +110,8 @@ def assess(directory: Path):
         changes[label] = {metric: snapshots[end][metric] - snapshots[start][metric]
                           for metric in metrics}
     negative = {
-        "invalid_pq": upstream_control(upstream["events"], "invalid.mldsa44.dnstest.dev.", 18),
-        "invalid_alg13": upstream_control(upstream["events"], "invalid.alg13.dnstest.dev.", 13),
+        "invalid_pq": upstream_control(upstream, "invalid.mldsa44.dnstest.dev.", 18),
+        "invalid_alg13": upstream_control(upstream, "invalid.alg13.dnstest.dev.", 13),
     }
     warm_queries = [event for event in client["events"]
                     if not event.get("is_response") and event.get("dns_wire_sha256") == phases["warm"]["query_sha256"]]
@@ -96,11 +119,9 @@ def assess(directory: Path):
                          if event.get("correlation", {}).get("status") == "matched"}
     warm_cache_links = [link for link in joined["reported_packet_cache_hits"]
                         if link.get("pcap_event_id") in warm_response_ids]
-    bogus_log_names = {event["qname"] for event in log["events"]
-                       if event["message"] == "Answer" and
-                       (event.get("validation_state_reported") or "").startswith("Bogus")}
     different_rcodes = [link for link in joined["links"]
                         if link.get("rcode_comparison", {}).get("same") is False]
+    coherent_bogus_servfail = coherent_bogus_servfail_names(joined, log, client)
     expected_observed = {"valid_pq": "NOERROR AD", "invalid_pq": "SERVFAIL",
                          "downgrade": "NOERROR AD", "upgrade": "NOERROR AD",
                          "invalid_alg13": "SERVFAIL"}
@@ -118,9 +139,10 @@ def assess(directory: Path):
             all(link["state"] == "valid" for link in chain["links"])
             and {name: case["state"] for name, case in chain["cases"].items()} == expected_signatures),
         "raw_bogus_input_from_forwarder": all(
-            item["cd_do_query_event_ids"] and item["raw_signed_answer_event_ids"]
-            for item in negative.values()),
-        "local_bogus_reported": {"invalid.mldsa44.dnstest.dev.", "invalid.alg13.dnstest.dev."} <= bogus_log_names,
+            item["correlated_cd_do_raw_signed_pairs"] for item in negative.values()),
+        "local_bogus_reported_and_joined": {
+            "invalid.mldsa44.dnstest.dev.", "invalid.alg13.dnstest.dev."
+        } <= coherent_bogus_servfail,
         "valid_answers_all_phases": all(item["rcode"] == "NOERROR" and item["ad"] and
                                         18 in item["rrsig_algorithms"] for item in phases.values()),
         "cold_resolution_work": (changes["cold"]["packetcache-misses"] > 0 and

@@ -55,12 +55,13 @@ def test_duplicate_log_answers_remain_ambiguous():
 def test_bogus_log_rcode_and_wire_rcode_are_preserved():
     pcap, log = _sources()
     log["events"] = [copy.deepcopy(log["events"][1])]
-    log["events"][0]["rcode"] = "SERVFAIL"
+    pcap["events"][3]["dns_summary"]["rcode"] = "SERVFAIL"
+    log["events"][0]["rcode"] = "NOERROR"
     log["events"][0]["validation_state_reported"] = "Bogus"
     joined = join_evidence(pcap, log, window_ms=100)
     assert joined["links"][0]["status"] == "matched"
     assert joined["links"][0]["rcode_comparison"] == {
-        "reported": "SERVFAIL", "wire": "NOERROR", "same": False,
+        "reported": "NOERROR", "wire": "SERVFAIL", "same": False,
     }
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-image='powerdns/pdns-recursor-55:5.5.0-rc1'
+image='powerdns/pdns-recursor-55@sha256:6acd1e00d1ff4c7526be361c480822edbc2fedd462057ea59016dc4368df4d28'
 name='pqdnssec-lab-recursor'
 mkdir -p evidence
 cp lab/recursor.yml evidence/recursor.yml
@@ -46,7 +46,10 @@ grep -q 38696 evidence/trust-anchors.txt
 
 sudo tcpdump -U -i lo -nn -s 0 -w evidence/client.pcap 'port 5300' > evidence/client-tcpdump.log 2>&1 &
 client_capture_pid=$!
-sudo tcpdump -U -i any -nn -s 0 -w evidence/upstream.pcap 'host 1.1.1.1 and port 53' > evidence/upstream-tcpdump.log 2>&1 &
+upstream_interface=$(ip -o route get 1.1.1.1 | awk '{for (i=1; i<=NF; i++) if ($i=="dev") {print $(i+1); exit}}')
+test -n "$upstream_interface"
+printf '%s\n' "$upstream_interface" > evidence/upstream-interface.txt
+sudo tcpdump -U -i "$upstream_interface" -nn -s 0 -w evidence/upstream.pcap 'host 1.1.1.1 and port 53' > evidence/upstream-tcpdump.log 2>&1 &
 upstream_capture_pid=$!
 sleep 2
 
