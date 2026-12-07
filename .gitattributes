@@ -1,0 +1,2 @@
+# Preserve raw resolver traces exactly, including emitted trailing spaces.
+measurements/**/trace.log whitespace=-trailing-space
