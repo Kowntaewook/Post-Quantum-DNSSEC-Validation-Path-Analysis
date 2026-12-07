@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 
 from .analysis import analyze_capture, timeline
+from .chain import collect_chain, verify_chain
 from .forensics import join_evidence
 from .pcap import import_pcap
 from .probe import CASES, capture
@@ -95,6 +96,15 @@ def main(argv: list[str] | None = None) -> int:
     join.add_argument("recursor_events")
     join.add_argument("--window-ms", type=float, default=1000)
     join.add_argument("--output", required=True)
+    chain = commands.add_parser("collect-chain", help="collect CD=1 DNSKEY/DS responses for root-to-test-zone verification")
+    chain.add_argument("--resolver", required=True)
+    chain.add_argument("--port", type=int, default=53)
+    chain.add_argument("--timeout", type=float, default=3.0)
+    chain.add_argument("--output", required=True)
+    verify = commands.add_parser("verify-chain", help="independently verify captured DNSSEC signatures")
+    verify.add_argument("evidence")
+    verify.add_argument("chain_evidence")
+    verify.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "probe":
@@ -138,6 +148,16 @@ def main(argv: list[str] | None = None) -> int:
             )
             _write_json(args.output, result)
             print(f"Joined {len(result['links'])} Recursor answers: {args.output}")
+            return 0
+        elif args.command == "collect-chain":
+            result = collect_chain(args.resolver, args.port, args.timeout)
+            _write_json(args.output, result)
+            print(f"Collected {len(result['observations'])} chain queries: {args.output}")
+            return 0
+        elif args.command == "verify-chain":
+            result = verify_chain(_read_json(args.evidence), _read_json(args.chain_evidence))
+            _write_json(args.output, result)
+            print(f"Verified {len(result['links'])} DNSSEC chain zones: {args.output}")
             return 0
         else:
             if len(args.evidence) < 2:

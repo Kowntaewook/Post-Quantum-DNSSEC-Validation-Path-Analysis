@@ -11,6 +11,20 @@ policy, transport fallback, and changes over time.
 Requires Python 3.11 or newer. ML-DSA-44 signature validation uses
 `dnspython` 2.9.2 or newer and its `cryptography` DNSSEC extra.
 
+Independent DNSSEC verification can be run on captures from the same resolver:
+
+```sh
+pqdnssec collect-chain --resolver 1.1.1.1 --output chain.json
+pqdnssec verify-chain evidence.json chain.json --output verification.json
+```
+
+The verifier starts with the pinned, signed IANA root anchor, checks each
+parent-signed DS and child DNSKEY RRset, then verifies each test zone's A
+RRSIG at its capture time. The output reports every signature separately;
+structural algorithm candidates and resolver AD behavior remain distinct.
+The path above the experimental zones uses classical algorithms, so a valid
+ML-DSA signature at a child does not establish end-to-end post-quantum security.
+
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install .
