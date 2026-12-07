@@ -3,8 +3,8 @@
 An evidence-first CLI for examining how a recursive resolver behaves during
 ML-DSA-44 DNSSEC migration. It probes the five public test zones at
 [dnstest.dev](https://dnstest.dev/post-quantum/), stores raw DNS replies, and
-replays them to produce conservative findings about validation, downgrade
-policy, transport fallback, and changes over time.
+replays them to produce conservative observations about validation, mixed
+algorithm controls, transport fallback, and changes over time.
 
 ## Quick start
 
@@ -56,11 +56,14 @@ this can expose DNS interception or a query sent to the wrong endpoint.
 ## Findings and limits
 
 The five zones provide controls for classical DNSSEC validation, valid and
-invalid ML-DSA-44 signatures, a classical-valid/PQ-invalid downgrade case,
-and a PQ-valid/classical-invalid upgrade case. The downgrade finding is only
-issued after the control cases establish ML-DSA-44 validation behavior.
-Accepting the classical path can be consistent with [RFC 6840](https://www.rfc-editor.org/rfc/rfc6840.html)'s normal
-any-valid-path behavior; a PQ-required policy is stricter local policy.
+invalid ML-DSA-44 signatures, a classical-valid/PQ-invalid case (named
+`downgrade` by the test zone), and a PQ-valid/classical-invalid case (named
+`upgrade`). [RFC 6840 §5.11](https://www.rfc-editor.org/rfc/rfc6840.html#section-5.11)
+recommends accepting any single valid path. Thus `NOERROR AD` for either
+mixed case is an **expected control result**, not a new security finding or
+proof of the resolver's internal key choice. Requiring a PQ path even when a
+classical signature is valid would be an additional local policy. The JSON
+field names `downgrade` and `upgrade` remain for archived capture compatibility.
 
 Structural candidate algorithms require matching DS digest and DNSKEY key
 tag, an RRSIG over DNSKEY by that key, and an RRSIG over `A` by a key with
@@ -170,3 +173,19 @@ increase. After the subtree wipe, cache misses rose by 2, outgoing queries by
 CD=1/DO=1 signed answers and joined local Bogus-log to client-SERVFAIL events.
 The image is executed by SHA-256 digest; the run records Recursor 5.5.0 RC1,
 OpenSSL 3.5.9, and root trust anchor tag 38696.
+
+## Direct iterative and no-cache experiment
+
+The separate manual workflow mode `recursor-direct` uses
+[`lab/recursor-direct.yml`](lab/recursor-direct.yml). It removes the recursive
+forwarder so Recursor starts from its root hints and queries authoritative
+servers itself. The configuration disables the packet cache and gives the
+record and aggressive NSEC caches zero entries. The run repeats the same
+ML-DSA-44 query without a wipe, saves client and all outbound DNS packets,
+logs and counters, then replays the five public controls and independently
+checks the sampled root-to-child chain. Its assessment requires matched
+upstream RD=0/AA=1 signed answers, multiple upstream destinations, no reported
+cache hits, and new outgoing queries and validations on the repeat. Those
+observations test fresh resolution; they do not expose every possible internal
+memoization path or the order in which signatures were tried. Access to public
+authoritative servers on port 53 must be verified by the runner.
