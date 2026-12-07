@@ -14,24 +14,23 @@ Requires Python 3.11 or newer. ML-DSA-44 signature validation uses
 Independent DNSSEC verification can be run on captures from the same resolver:
 
 ```sh
-pqdnssec collect-chain --resolver 1.1.1.1 --output chain.json
-pqdnssec verify-chain evidence.json chain.json --output verification.json
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/pqdnssec probe --resolver 1.1.1.1 --output evidence/first.json
+.venv/bin/pqdnssec collect-chain --resolver 1.1.1.1 --output evidence/chain.json
+.venv/bin/pqdnssec verify-chain evidence/first.json evidence/chain.json --output evidence/verification.json
+.venv/bin/pqdnssec analyze evidence/first.json
 ```
 
 The verifier starts with the pinned, signed IANA root anchor, checks each
 parent-signed DS and child DNSKEY RRset, then verifies each test zone's A
-RRSIG at its capture time. The output reports every signature separately;
+RRSIG at the latest response time in the sample. The output reports every signature separately;
 structural algorithm candidates and resolver AD behavior remain distinct.
 The path above the experimental zones uses classical algorithms, so a valid
 ML-DSA signature at a child does not establish end-to-end post-quantum security.
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install .
-.venv/bin/pqdnssec probe --resolver 1.1.1.1 --output evidence/first.json
-.venv/bin/pqdnssec analyze evidence/first.json
-.venv/bin/pqdnssec timeline evidence/first.json evidence/second.json
-```
+To compare separate captures over time, run
+`.venv/bin/pqdnssec timeline evidence/first.json evidence/second.json`.
 
 `probe` makes four queries per zone: a normal `A` query to observe the
 resolver's validation result, followed by `CD=1` queries for `A`, `DS`, and
@@ -83,6 +82,17 @@ change. Always retain the captured evidence when presenting a result.
 One external-runner capture is archived in `measurements/` with a source run
 and SHA-256 manifest. Its test replays the original DNS wire evidence; it
 does not claim that the same results will hold at a later time.
+
+The later `measurements/2026-12-07-chain-run-47734299863/` archive includes
+the probe, 19 chain queries, independent verification, a client-side PCAP,
+imported packet events, and hashes for every file. In that sample, all 10
+root-to-test-zone links validated. The valid PQ answer verified with algorithm
+18; the invalid PQ answer failed; the downgrade sample verified with algorithm
+13 while its algorithm 18 signature failed; the upgrade sample showed the
+inverse. The PCAP importer linked 23 DNS query/response pairs. Locally signed
+controls in `tests/test_controlled_lab.py` exercise algorithm migration, answer
+tampering, signature time bounds, and PQ key rollover. They do not model a
+recursive resolver's cache or fallback policy.
 
 ## Import a packet capture
 
