@@ -1,0 +1,1439 @@
+{
+  "kind": "joined-dns-forensics",
+  "schema_version": 1,
+  "sources": {
+    "pcap_sha256": "c5c6f730dfd488a97e2976c92c0cd1231e51294e0dec09373e04462d1468d894",
+    "recursor_log_sha256": "39fdfd8be08ce060c794a4095f54ac8eb2475d1b0eb10ad9932f6eacd2b68289",
+    "resolver_id": "controlled-recursor"
+  },
+  "join_window_ms": 1000.0,
+  "clock_uncertainty_known": false,
+  "links": [
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:32",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:2:0",
+      "clock_delta_ms": 0.536,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:35",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:8:0",
+      "clock_delta_ms": 0.379,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:39",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:14:0",
+      "clock_delta_ms": 0.363,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:42",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:20:0",
+      "clock_delta_ms": 0.956,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:46",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:26:0",
+      "clock_delta_ms": 0.435,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:49",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:32:0",
+      "clock_delta_ms": 0.014,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:53",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:38:0",
+      "clock_delta_ms": 0.884,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:56",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:44:0",
+      "clock_delta_ms": 0.361,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:60",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:50:0",
+      "clock_delta_ms": 0.164,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:63",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:56:0",
+      "clock_delta_ms": 0.676,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:67",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:62:0",
+      "clock_delta_ms": 0.225,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:70",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:68:0",
+      "clock_delta_ms": 0.761,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:75",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:74:0",
+      "clock_delta_ms": 0.108,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "SERVFAIL",
+        "same": false
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:80",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:76:0",
+      "clock_delta_ms": 0.713,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:84",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:82:0",
+      "clock_delta_ms": 0.273,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:89",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:88:0",
+      "clock_delta_ms": 0.775,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "SERVFAIL",
+        "same": false
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:94",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:90:0",
+      "clock_delta_ms": 0.418,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:39fdfd8be08ce060:98",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:c5c6f730dfd488a9:96:0",
+      "clock_delta_ms": 0.028,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    }
+  ],
+  "reported_packet_cache_hits": [],
+  "unmatched_pcap_response_ids": [],
+  "reported_answer_state_changes": [],
+  "timeline": [
+    {
+      "at": "2026-12-07T05:09:44.753000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:4",
+      "qname": null,
+      "qtype": null,
+      "observation": "Processing main YAML settings",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.753000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:5",
+      "qname": null,
+      "qtype": null,
+      "observation": "YAML config found and processed",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.754000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:6",
+      "qname": null,
+      "qtype": null,
+      "observation": "Enabling IPv4 transport for outgoing queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.754000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:7",
+      "qname": null,
+      "qtype": null,
+      "observation": "NOT using IPv6 for outgoing queries - add an IPv6 address (like '::') to query-local-address to enable",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.755000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:8",
+      "qname": null,
+      "qtype": null,
+      "observation": "Processing main YAML settings",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.756000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:10",
+      "qname": null,
+      "qtype": null,
+      "observation": "Setting access control",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.756000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:9",
+      "qname": null,
+      "qtype": null,
+      "observation": "YAML config found and processed",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:11",
+      "qname": null,
+      "qtype": null,
+      "observation": "Will not send queries to",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:12",
+      "qname": null,
+      "qtype": null,
+      "observation": "Redirecting queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:13",
+      "qname": null,
+      "qtype": null,
+      "observation": "Inserting rfc 1918 private space zones",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:14",
+      "qname": null,
+      "qtype": null,
+      "observation": "Inserting rfc 6303 private space zones",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:15",
+      "qname": null,
+      "qtype": null,
+      "observation": "Inserting rfc 6761 private space zones",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:16",
+      "qname": null,
+      "qtype": null,
+      "observation": "Listening for queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:17",
+      "qname": null,
+      "qtype": null,
+      "observation": "Enabled TCP data-ready filter for (slight) DoS protection",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:18",
+      "qname": null,
+      "qtype": null,
+      "observation": "Listening for queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:19",
+      "qname": null,
+      "qtype": null,
+      "observation": "Launching worker threads",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.762000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:20",
+      "qname": null,
+      "qtype": null,
+      "observation": "Launching tcpworker threads",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:44.763000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:21",
+      "qname": null,
+      "qtype": null,
+      "observation": "Enabled multiplexer",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:45.725000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:22",
+      "qname": null,
+      "qtype": null,
+      "observation": "Polled security status of version, no known issues reported",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:45.777000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:23",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:45.812000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:24",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:45.845000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:25",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:45.879000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:26",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:47.920000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:27",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:47.955000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:28",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.068000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:29",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.071000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:30",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.071299+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:1:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.075000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:31",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.075000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:32",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.075536+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:2:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.076000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:33",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.076000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:34",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.076000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:35",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.076165+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:6:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.076379+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:8:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.109000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:36",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.111000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:37",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.111188+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:13:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.114000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:38",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.114000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:39",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.114000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:40",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.114000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:41",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.114000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:42",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.114363+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:14:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.114810+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:18:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.114956+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:20:0",
+      "qname": "both-valid.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.146000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:43",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.148969+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:25:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.149000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:44",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.151000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:45",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.151000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:46",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.151000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:47",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.151000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:48",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.151435+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:26:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.151871+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:30:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.152000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:49",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.152014+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:32:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.184000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:50",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.188966+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:37:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.189000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:51",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.191000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:52",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.191000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:53",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.191884+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:38:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.192000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:54",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.192000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:55",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.192000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:56",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.192245+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:42:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.192361+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:44:0",
+      "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.223000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:57",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.225000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:58",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.225268+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:49:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.228000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:59",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.228000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:60",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.228000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:61",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.228000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:62",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.228000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:63",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.228164+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:50:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.228532+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:54:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.228676+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:56:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.260000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:64",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.262000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:65",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.262396+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:61:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.265000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:66",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.265000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:67",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.265000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:68",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.265000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:69",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.265000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:70",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T05:09:48.265225+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:62:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.265640+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:66:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.265761+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:68:0",
+      "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.296000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:71",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.298000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:72",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.298454+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:73:0",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.303000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:73",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.303000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:74",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.303000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:75",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T05:09:48.303108+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:74:0",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "SERVFAIL"
+    },
+    {
+      "at": "2026-12-07T05:09:48.334000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:76",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.336000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:77",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.336158+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:75:0",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.340000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:78",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.340000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:79",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.340000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:80",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T05:09:48.340713+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:76:0",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.341000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:81",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.341000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:82",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.341000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:83",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.341000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:84",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T05:09:48.341126+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:80:0",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.341273+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:82:0",
+      "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.372000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:85",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.374000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:86",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.374041+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:87:0",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.378000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:87",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.378000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:88",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.378000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:89",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T05:09:48.378775+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:88:0",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "SERVFAIL"
+    },
+    {
+      "at": "2026-12-07T05:09:48.409000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:90",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.410969+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:89:0",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.411000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:91",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.415000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:92",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.415000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:93",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.415000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:94",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T05:09:48.415000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:95",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.415000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:96",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.415418+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:90:0",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.415877+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:94:0",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T05:09:48.416000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:97",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.416000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:98",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T05:09:48.416028+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:c5c6f730dfd488a9:96:0",
+      "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T05:09:48.469000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:99",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T05:09:48.502000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:39fdfd8be08ce060:100",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    }
+  ],
+  "limits": [
+    "A matched log line is a correlation of two observations, not proof of the resolver's cryptographic path.",
+    "PowerDNS may log an underlying NOERROR answer with Bogus validation while emitting SERVFAIL to the client; retain both rcodes.",
+    "Packet-cache hit messages are resolver-reported events; corroborate them with counter changes and packet evidence.",
+    "Successive per-answer validationState values do not establish a persistent zone state, key rollover, or cache event.",
+    "An absent log or upstream packet cannot prove a cache hit or skipped validation.",
+    "Clock uncertainty is unknown unless supplied for both sources; event ordering across hosts may be uncertain."
+  ]
+}

@@ -1,0 +1,9 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dns/dnssecalgs/dsa.py:14: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPublicKey
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dns/dnssecalgs/dsa.py:15: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPublicKey
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dns/dnssecalgs/dsa.py:77: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPrivateKey
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/dns/dnssecalgs/dsa.py:78: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPrivateKey
+controlled authority ready on 127.0.0.1:5301

@@ -190,6 +190,10 @@ run showed that `recordcache.max_entries: 0` still allowed record-cache hits
 in this image, so a zero-size setting alone is not used as evidence of cache
 disablement. Ancestor records and internal memoization may remain cached.
 Access to public authoritative servers on port 53 must be verified by the runner.
+The archived [direct Recursor run](measurements/2026-12-07-recursor-direct-run-47753440341/)
+passed 9/9 checks. The second lookup followed a wipe of nine records in the
+target subtree and generated 19 outgoing DNS queries and a new DNSSEC
+validation; the packet-cache hit counter remained at zero.
 
 ## Controlled mixed-signature experiment
 
@@ -211,3 +215,8 @@ message and an invalid-signature message for each double-failure case. The
 structured validation log reported the same generic `Bogus - No valid RRSIG`
 state for both, with client `SERVFAIL`. The trace is an observation from this
 Recursor version and run; it is not a stable promise about evaluation order.
+The archived [controlled Recursor run](measurements/2026-12-07-recursor-controlled-run-47754123582/)
+passed 14/14 checks. The three cases with at least one valid signature returned
+`NOERROR AD`; the two double-failure cases returned `SERVFAIL`. CD=1 queries
+retrieved the signed A RRsets for independent verification. Each archive
+contains a SHA-256 manifest for its raw and derived evidence.

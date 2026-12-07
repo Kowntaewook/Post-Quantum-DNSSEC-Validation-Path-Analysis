@@ -1,0 +1,39 @@
+docker.io/powerdns/pdns-recursor-55@sha256:6acd1e00d1ff4c7526be361c480822edbc2fedd462057ea59016dc4368df4d28: Pulling from powerdns/pdns-recursor-55
+40748add9f4f: Pulling fs layer
+55d4961e1a7f: Pulling fs layer
+8a2733f27e27: Pulling fs layer
+e04a9b067ec3: Pulling fs layer
+806705f50e6a: Pulling fs layer
+2d2dd5c6c2ce: Pulling fs layer
+44f7b387557d: Pulling fs layer
+8f15fdf86c57: Pulling fs layer
+e04a9b067ec3: Waiting
+806705f50e6a: Waiting
+2d2dd5c6c2ce: Waiting
+44f7b387557d: Waiting
+8f15fdf86c57: Waiting
+55d4961e1a7f: Verifying Checksum
+55d4961e1a7f: Download complete
+40748add9f4f: Verifying Checksum
+40748add9f4f: Download complete
+8a2733f27e27: Verifying Checksum
+8a2733f27e27: Download complete
+e04a9b067ec3: Verifying Checksum
+e04a9b067ec3: Download complete
+2d2dd5c6c2ce: Download complete
+44f7b387557d: Verifying Checksum
+44f7b387557d: Download complete
+8f15fdf86c57: Verifying Checksum
+8f15fdf86c57: Download complete
+806705f50e6a: Verifying Checksum
+40748add9f4f: Pull complete
+55d4961e1a7f: Pull complete
+8a2733f27e27: Pull complete
+e04a9b067ec3: Pull complete
+806705f50e6a: Pull complete
+2d2dd5c6c2ce: Pull complete
+44f7b387557d: Pull complete
+8f15fdf86c57: Pull complete
+Digest: sha256:6acd1e00d1ff4c7526be361c480822edbc2fedd462057ea59016dc4368df4d28
+Status: Downloaded newer image for powerdns/pdns-recursor-55@sha256:6acd1e00d1ff4c7526be361c480822edbc2fedd462057ea59016dc4368df4d28
+docker.io/powerdns/pdns-recursor-55@sha256:6acd1e00d1ff4c7526be361c480822edbc2fedd462057ea59016dc4368df4d28

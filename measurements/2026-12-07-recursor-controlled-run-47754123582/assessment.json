@@ -1,0 +1,229 @@
+{
+  "kind": "controlled-mixed-dnssec-lab-assessment",
+  "schema_version": 1,
+  "checks": {
+    "packet_and_nsec_cache_controls_configured": true,
+    "subtree_wiped_before_each_probe": true,
+    "zero_packet_cache_hits": true,
+    "public_ds_matches_both_dnskeys": true,
+    "dnskey_rrset_signed_by_both": true,
+    "mixed_signature_reasons": true,
+    "all_client_cases_present": true,
+    "secure_and_bogus_client_outputs": true,
+    "cd_evidence_preserves_signed_answers": true,
+    "authoritative_rd0_do1_for_all": true,
+    "pq_udp_truncation_and_tcp_answer": true,
+    "bogus_logged_and_correlated": true,
+    "distinct_signature_failures_visible_in_trace": true,
+    "structured_log_uses_generic_bogus_state": true
+  },
+  "signature_verification": {
+    "ds_matches_keys": true,
+    "dnskey_signature_reasons": {
+      "13": "valid",
+      "18": "valid"
+    },
+    "cases": {
+      "both_valid": {
+        "qname": "both-valid.mixed.pqdnssec.test.",
+        "signature_reasons": {
+          "13": "valid",
+          "18": "valid"
+        },
+        "matches_fixture_intent": true,
+        "fault_isolated": {
+          "13": true,
+          "18": true
+        },
+        "has_valid_signature": true
+      },
+      "expired_classical_valid_pq": {
+        "qname": "expired-classical-valid-pq.mixed.pqdnssec.test.",
+        "signature_reasons": {
+          "13": "expired",
+          "18": "valid"
+        },
+        "matches_fixture_intent": true,
+        "fault_isolated": {
+          "13": true,
+          "18": true
+        },
+        "has_valid_signature": true
+      },
+      "valid_classical_bad_pq": {
+        "qname": "valid-classical-bad-pq.mixed.pqdnssec.test.",
+        "signature_reasons": {
+          "13": "valid",
+          "18": "bad_signature"
+        },
+        "matches_fixture_intent": true,
+        "fault_isolated": {
+          "13": true,
+          "18": true
+        },
+        "has_valid_signature": true
+      },
+      "expired_classical_bad_pq": {
+        "qname": "expired-classical-bad-pq.mixed.pqdnssec.test.",
+        "signature_reasons": {
+          "13": "expired",
+          "18": "bad_signature"
+        },
+        "matches_fixture_intent": true,
+        "fault_isolated": {
+          "13": true,
+          "18": true
+        },
+        "has_valid_signature": false
+      },
+      "bad_classical_expired_pq": {
+        "qname": "bad-classical-expired-pq.mixed.pqdnssec.test.",
+        "signature_reasons": {
+          "13": "bad_signature",
+          "18": "expired"
+        },
+        "matches_fixture_intent": true,
+        "fault_isolated": {
+          "13": true,
+          "18": true
+        },
+        "has_valid_signature": false
+      }
+    },
+    "verification_at_utc": "2026-12-07T05:09:48+00:00"
+  },
+  "client_observed": {
+    "bad_classical_expired_pq": {
+      "validator": {
+        "rcode": "SERVFAIL",
+        "ad": false,
+        "has_a": false,
+        "algorithms": [],
+        "transport": "udp"
+      },
+      "answer_evidence": {
+        "rcode": "NOERROR",
+        "ad": false,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      }
+    },
+    "both_valid": {
+      "validator": {
+        "rcode": "NOERROR",
+        "ad": true,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      },
+      "answer_evidence": {
+        "rcode": "NOERROR",
+        "ad": true,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      }
+    },
+    "expired_classical_bad_pq": {
+      "validator": {
+        "rcode": "SERVFAIL",
+        "ad": false,
+        "has_a": false,
+        "algorithms": [],
+        "transport": "udp"
+      },
+      "answer_evidence": {
+        "rcode": "NOERROR",
+        "ad": false,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      }
+    },
+    "expired_classical_valid_pq": {
+      "validator": {
+        "rcode": "NOERROR",
+        "ad": true,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      },
+      "answer_evidence": {
+        "rcode": "NOERROR",
+        "ad": true,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      }
+    },
+    "valid_classical_bad_pq": {
+      "validator": {
+        "rcode": "NOERROR",
+        "ad": true,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      },
+      "answer_evidence": {
+        "rcode": "NOERROR",
+        "ad": true,
+        "has_a": true,
+        "algorithms": [
+          13,
+          18
+        ],
+        "transport": "tcp"
+      }
+    }
+  },
+  "authority_event_count": 48,
+  "recursor_log_event_count": 97,
+  "cache_counter_changes": {
+    "packetcache-hits": 0,
+    "cache-hits": 8,
+    "aggressive-nsec-cache-nsec-hits": 0,
+    "aggressive-nsec-cache-nsec-wc-hits": 0,
+    "aggressive-nsec-cache-nsec3-hits": 0,
+    "aggressive-nsec-cache-nsec3-wc-hits": 0
+  },
+  "trace_failure_evidence": {
+    "expired_classical_bad_pq": {
+      "expired_signature_lines": 2,
+      "bad_signature_lines": 2,
+      "generic_bogus_lines": 9
+    },
+    "bad_classical_expired_pq": {
+      "expired_signature_lines": 2,
+      "bad_signature_lines": 2,
+      "generic_bogus_lines": 9
+    }
+  },
+  "limits": [
+    "A local DS trust anchor replaces a public parent delegation in this experiment.",
+    "The packet cache is disabled and the controlled zone's record-cache subtree is wiped before each probe; other internal cache entries may persist.",
+    "AD/SERVFAIL, upstream wire and Recursor logs do not expose the Recursor's exact internal signature path.",
+    "The independent verifier classifies each signature at assessment time; the fixture has one-hour valid windows."
+  ]
+}

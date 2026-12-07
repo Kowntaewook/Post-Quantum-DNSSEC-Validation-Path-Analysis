@@ -1,0 +1,28 @@
+incoming:
+  listen:
+    - 127.0.0.1:5300
+  allow_from:
+    - 127.0.0.1/32
+recursor:
+  forward_zones:
+    - zone: mixed.pqdnssec.test.
+      forwarders:
+        - 127.0.0.1:5301
+dnssec:
+  validation: validate
+  aggressive_nsec_cache_size: 0
+  log_bogus: true
+  max_rrsigs_per_record: 8
+  x_dnssec_names:
+    - mixed.pqdnssec.test.
+  trustanchors:
+    - name: mixed.pqdnssec.test.
+      dsrecords:
+        - "16736 13 2 00c47a9bba1a9caa996e738f23190d9fa9beaa10a01fdb9e7b41c62e39cb0f62"
+        - "34764 18 2 bd907b1f8ce7a4cf2119930819903402f7bf4ac9b775a472aba425b58779a2ed"
+packetcache:
+  disable: true
+logging:
+  quiet: false
+  loglevel: 6
+  structured_logging: true
