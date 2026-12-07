@@ -7,8 +7,6 @@ incoming:
 
 packetcache:
   disable: true
-recordcache:
-  max_entries: 0
 
 dnssec:
   validation: validate

@@ -53,9 +53,12 @@ upstream_capture_pid=$!
 sleep 2
 
 docker exec "$name" rec_control trace-regex '.*\.dnstest\.dev\.$' /tmp/pqdnssec-trace.log > evidence/trace-command.txt
+docker exec "$name" rec_control wipe-cache 'dnstest.dev$' > evidence/wipe-before.txt
 docker exec "$name" rec_control get-all > evidence/stats-before.txt
 python lab/cache_probe.py --phase first --output evidence/cache-first.json
 docker exec "$name" rec_control get-all > evidence/stats-after-first.txt
+docker exec "$name" rec_control wipe-cache 'dnstest.dev$' > evidence/wipe-after-first.txt
+docker exec "$name" rec_control get-all > evidence/stats-after-wipe.txt
 python lab/cache_probe.py --phase repeat --output evidence/cache-repeat.json
 docker exec "$name" rec_control get-all > evidence/stats-after-repeat.txt
 

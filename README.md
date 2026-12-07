@@ -174,18 +174,35 @@ CD=1/DO=1 signed answers and joined local Bogus-log to client-SERVFAIL events.
 The image is executed by SHA-256 digest; the run records Recursor 5.5.0 RC1,
 OpenSSL 3.5.9, and root trust anchor tag 38696.
 
-## Direct iterative and no-cache experiment
+## Direct iterative and cache-controlled experiment
 
 The separate manual workflow mode `recursor-direct` uses
 [`lab/recursor-direct.yml`](lab/recursor-direct.yml). It removes the recursive
 forwarder so Recursor starts from its root hints and queries authoritative
-servers itself. The configuration disables the packet cache and gives the
-record and aggressive NSEC caches zero entries. The run repeats the same
-ML-DSA-44 query without a wipe, saves client and all outbound DNS packets,
+servers itself. The configuration disables the packet cache and aggressive
+NSEC cache. The run wipes the `dnstest.dev` record-cache subtree before each
+of two identical ML-DSA-44 queries, then saves client and all outbound DNS packets,
 logs and counters, then replays the five public controls and independently
 checks the sampled root-to-child chain. Its assessment requires matched
-upstream RD=0/AA=1 signed answers, multiple upstream destinations, no reported
-cache hits, and new outgoing queries and validations on the repeat. Those
-observations test fresh resolution; they do not expose every possible internal
-memoization path or the order in which signatures were tried. Access to public
-authoritative servers on port 53 must be verified by the runner.
+upstream RD=0/AA=1 signed answers, multiple upstream destinations, a recorded
+subtree wipe, and new outgoing queries and validations on the repeat. The first
+run showed that `recordcache.max_entries: 0` still allowed record-cache hits
+in this image, so a zero-size setting alone is not used as evidence of cache
+disablement. Ancestor records and internal memoization may remain cached.
+Access to public authoritative servers on port 53 must be verified by the runner.
+
+## Controlled mixed-signature experiment
+
+The manual workflow mode `recursor-controlled` starts a local authoritative
+server for `mixed.pqdnssec.test` and a separate validating Recursor with two
+local DS trust anchors (algorithms 13 and 18). Each A RRset has both signatures.
+The five cases are both valid, expired classical with valid PQ, valid classical
+with bad PQ, expired classical with bad PQ, and bad classical with expired PQ.
+An independent verifier checks each signature against the saved DNSKEYs and
+classifies the failure at capture time; it also verifies that an expired
+signature would have validated within its original time window. The packet
+cache is disabled and the zone's record-cache subtree is wiped before each
+client query. Client and authority PCAPs, authoritative wire records, Recursor
+logs, and correlation output are saved as workflow artifacts. This can show
+whether the resolver accepts any valid signature and what error it reports
+when both fail, but it cannot prove the exact order of its internal checks.
