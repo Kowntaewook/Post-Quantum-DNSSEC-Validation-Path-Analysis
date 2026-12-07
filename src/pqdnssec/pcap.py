@@ -48,21 +48,21 @@ def _parse_time(value: str, offset_ms: float) -> str:
     return (timestamp.astimezone(timezone.utc) + timedelta(milliseconds=offset_ms)).isoformat()
 
 
-def _run_tshark(path: Path, output_format: str, binary: str) -> list[dict]:
+def _run_tshark(pcap_bytes: bytes, output_format: str, binary: str) -> list[dict]:
     command = [
         binary,
-        "-r", str(path),
+        "-r", "-",
         "-o", "tcp.desegment_tcp_streams:TRUE",
         "-o", "dns.desegment_dns_messages:TRUE",
         "-T", output_format,
         "--no-duplicate-keys",
     ]
     try:
-        process = subprocess.run(command, capture_output=True, text=True, check=True)
+        process = subprocess.run(command, input=pcap_bytes, capture_output=True, check=True)
     except FileNotFoundError as error:
         raise ValueError("TShark is required for PCAP import") from error
     except subprocess.CalledProcessError as error:
-        raise ValueError(f"TShark failed: {error.stderr.strip()}") from error
+        raise ValueError(f"TShark failed: {error.stderr.decode(errors='replace').strip()}") from error
     return json.loads(process.stdout)
 
 
@@ -155,11 +155,12 @@ def import_pcap(
     binary = shutil.which(tshark)
     if binary is None:
         raise ValueError("TShark is required for PCAP import")
-    decoded = _run_tshark(source, "json", binary)
-    raw = _run_tshark(source, "jsonraw", binary)
+    pcap_bytes = source.read_bytes()
+    decoded = _run_tshark(pcap_bytes, "json", binary)
+    raw = _run_tshark(pcap_bytes, "jsonraw", binary)
     if len(decoded) != len(raw):
         raise ValueError("TShark decoded/raw frame counts differ")
-    pcap_digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    pcap_digest = hashlib.sha256(pcap_bytes).hexdigest()
     frame_times = {}
     for packet in decoded:
         frame = packet["_source"]["layers"]["frame"]
