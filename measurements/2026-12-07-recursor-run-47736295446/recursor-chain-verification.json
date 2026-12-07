@@ -1,0 +1,321 @@
+{
+  "kind": "independent-dnssec-chain-verification",
+  "schema_version": 1,
+  "resolver": "127.0.0.1",
+  "root_anchor_sha256": "3ccaab38830025ee0a0f6c1f25769427544f81ea2865aa860468f3ef5278b908",
+  "source_sha256": {
+    "probe": "0ad981ff0c2fe7ec1c583374c36b86876574d024a69ddbeb5e443b57b2b531a4",
+    "chain": "a1b1a14e27fad12971c9a2d79762b96f6cf443d1c76ef9a6be0912c01acb8ff8"
+  },
+  "sample_window_seconds": 1,
+  "verification_at_utc": "2026-12-07T02:33:15+00:00",
+  "links": [
+    {
+      "zone": ".",
+      "dnskey_signatures": [
+        {
+          "algorithm": 8,
+          "key_tag": 38696,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "state": "valid"
+    },
+    {
+      "zone": "dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 8,
+          "key_tag": 8763,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 8,
+          "key_tag": 60074,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        60074
+      ]
+    },
+    {
+      "zone": "dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 8,
+          "key_tag": 39828,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 2371,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        2371
+      ]
+    },
+    {
+      "zone": "alg13.dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 34505,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 38093,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        38093
+      ]
+    },
+    {
+      "zone": "mldsa44.dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 34505,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 25195,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        25195
+      ]
+    },
+    {
+      "zone": "downgrade.mldsa44.dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 25195,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 29402,
+          "state": "valid",
+          "error": null
+        },
+        {
+          "algorithm": 18,
+          "key_tag": 47303,
+          "state": "invalid",
+          "error": "ValidationFailure: verify failure"
+        }
+      ],
+      "ds_matched_key_tags": [
+        29402,
+        47303
+      ]
+    },
+    {
+      "zone": "invalid.alg13.dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 38093,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 34458,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        34458
+      ]
+    },
+    {
+      "zone": "invalid.mldsa44.dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 25195,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 52635,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        52635
+      ]
+    },
+    {
+      "zone": "upgrade.mldsa44.dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 25195,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 48671,
+          "state": "invalid",
+          "error": "ValidationFailure: verify failure"
+        },
+        {
+          "algorithm": 18,
+          "key_tag": 26345,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        26345,
+        48671
+      ]
+    },
+    {
+      "zone": "valid.mldsa44.dnstest.dev.",
+      "state": "valid",
+      "ds_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 25195,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "dnskey_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 23176,
+          "state": "valid",
+          "error": null
+        }
+      ],
+      "ds_matched_key_tags": [
+        23176
+      ]
+    }
+  ],
+  "cases": {
+    "valid_pq": {
+      "state": "valid",
+      "answer_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 23176,
+          "state": "valid",
+          "error": null
+        }
+      ]
+    },
+    "invalid_pq": {
+      "state": "invalid",
+      "answer_signatures": [
+        {
+          "algorithm": 18,
+          "key_tag": 52635,
+          "state": "invalid",
+          "error": "ValidationFailure: verify failure"
+        }
+      ]
+    },
+    "downgrade": {
+      "state": "valid",
+      "answer_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 29402,
+          "state": "valid",
+          "error": null
+        },
+        {
+          "algorithm": 18,
+          "key_tag": 47303,
+          "state": "invalid",
+          "error": "ValidationFailure: verify failure"
+        }
+      ]
+    },
+    "upgrade": {
+      "state": "valid",
+      "answer_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 48671,
+          "state": "invalid",
+          "error": "ValidationFailure: verify failure"
+        },
+        {
+          "algorithm": 18,
+          "key_tag": 26345,
+          "state": "valid",
+          "error": null
+        }
+      ]
+    },
+    "invalid_alg13": {
+      "state": "invalid",
+      "answer_signatures": [
+        {
+          "algorithm": 13,
+          "key_tag": 34458,
+          "state": "invalid",
+          "error": "ValidationFailure: verify failure"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Verification uses sequential recursive responses collected within 120 seconds and a pinned root anchor; it is not an atomic DNS snapshot.",
+    "A valid path through classical root and ancestor zones is not end-to-end post-quantum security.",
+    "A recursive resolver's internal validation path and cache remain unobservable from these captures."
+  ]
+}

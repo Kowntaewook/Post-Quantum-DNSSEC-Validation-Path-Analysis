@@ -1,0 +1,128 @@
+{
+  "kind": "live-recursor-lab-assessment",
+  "schema_version": 1,
+  "checks": {
+    "recursor_55_and_openssl_35": true,
+    "algorithm_18_and_root_ksk": true,
+    "five_control_outputs": true,
+    "independent_chain_and_signatures": true,
+    "raw_bogus_input_from_forwarder": true,
+    "local_bogus_reported_and_joined": true,
+    "valid_answers_all_phases": true,
+    "cold_resolution_work": true,
+    "warm_packet_cache": true,
+    "post_wipe_resolution_work": true,
+    "packet_log_join": true,
+    "trace_recorded": true
+  },
+  "cache_phases": {
+    "cold": {
+      "rcode": "NOERROR",
+      "ad": true,
+      "rrsig_algorithms": [
+        18
+      ],
+      "query_sha256": "c0412db7f653dc9b39f7760a52e1b4be5207403ee688662629ec8ad017a621f4"
+    },
+    "warm": {
+      "rcode": "NOERROR",
+      "ad": true,
+      "rrsig_algorithms": [
+        18
+      ],
+      "query_sha256": "73257a7aef9f637bb8b9f9267eabaf5d85b35393665b36c7f9b6e8980fb1127b"
+    },
+    "cold-after-wipe": {
+      "rcode": "NOERROR",
+      "ad": true,
+      "rrsig_algorithms": [
+        18
+      ],
+      "query_sha256": "2b5004cded407aacbf916e9f134817f252bb47c1165a6d62cf03ee0cb2a589a5"
+    }
+  },
+  "cache_counter_changes": {
+    "cold": {
+      "packetcache-hits": 0,
+      "packetcache-misses": 2,
+      "all-outqueries": 13,
+      "dnssec-validations": 2
+    },
+    "warm": {
+      "packetcache-hits": 2,
+      "packetcache-misses": 0,
+      "all-outqueries": 0,
+      "dnssec-validations": 0
+    },
+    "post_wipe": {
+      "packetcache-hits": 0,
+      "packetcache-misses": 2,
+      "all-outqueries": 19,
+      "dnssec-validations": 2
+    }
+  },
+  "warm_reported_cache_hit_event_ids": [
+    "recursor-log:5d6fc8c80c7a01be:37",
+    "recursor-log:5d6fc8c80c7a01be:38"
+  ],
+  "upstream_negative_controls": {
+    "invalid_pq": {
+      "correlated_cd_do_raw_signed_pairs": [
+        {
+          "query_event_id": "pcap:f69bb2f7295158e2:101:0",
+          "response_event_id": "pcap:f69bb2f7295158e2:103:0",
+          "correlation_status": "matched"
+        }
+      ]
+    },
+    "invalid_alg13": {
+      "correlated_cd_do_raw_signed_pairs": [
+        {
+          "query_event_id": "pcap:f69bb2f7295158e2:152:0",
+          "response_event_id": "pcap:f69bb2f7295158e2:153:0",
+          "correlation_status": "matched"
+        }
+      ]
+    }
+  },
+  "client_packet_events": 138,
+  "upstream_packet_events": 152,
+  "log_events": 231,
+  "joined_links": 69,
+  "joined_rcode_differences": [
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:72",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:86:0",
+      "clock_delta_ms": 0.136,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "SERVFAIL",
+        "same": false
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:144",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:220:0",
+      "clock_delta_ms": 0.907,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "SERVFAIL",
+        "same": false
+      }
+    }
+  ],
+  "limits": [
+    "The upstream 1.1.1.1 resolver supplies recursive data; CD=1/DO=1 packets and raw signed replies show it did not simply supply the negative SERVFAIL results.",
+    "The cache wipe targets dnstest.dev and descendants; ancestor data may remain cached.",
+    "Packet-cache hit and validation states are PowerDNS-reported observations corroborated by counters and packets, not independent access to its internal key choice.",
+    "Public test-zone records are fixed by their operator; this run does not demonstrate a controlled authoritative rollover or timed signature mutation."
+  ]
+}

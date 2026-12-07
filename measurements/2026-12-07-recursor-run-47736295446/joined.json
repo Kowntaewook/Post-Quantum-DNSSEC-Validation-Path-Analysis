@@ -1,0 +1,4192 @@
+{
+  "kind": "joined-dns-forensics",
+  "schema_version": 1,
+  "sources": {
+    "pcap_sha256": "3bed222a415f19853ee4945960394e41d4d833536b78d4b274f543b3cc492e38",
+    "recursor_log_sha256": "5d6fc8c80c7a01be15da823b29f3750be04eeb6082f73f2c46f655d36dad886a",
+    "resolver_id": "github-runner-recursor"
+  },
+  "join_window_ms": 1000.0,
+  "clock_uncertainty_known": false,
+  "links": [
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:32",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:2:0",
+      "clock_delta_ms": 0.04,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:35",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:8:0",
+      "clock_delta_ms": 0.386,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:37",
+      "log_message": "Question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:14:0",
+      "clock_delta_ms": 0.486,
+      "clock_uncertainty_known": false
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:38",
+      "log_message": "TCP question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:20:0",
+      "clock_delta_ms": 0.456,
+      "clock_uncertainty_known": false
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:44",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:26:0",
+      "clock_delta_ms": 0.799,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:47",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:32:0",
+      "clock_delta_ms": 0.719,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:49",
+      "log_message": "Question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:38:0",
+      "clock_delta_ms": 0.355,
+      "clock_uncertainty_known": false
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:50",
+      "log_message": "TCP question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:44:0",
+      "clock_delta_ms": 0.201,
+      "clock_uncertainty_known": false
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:53",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:50:0",
+      "clock_delta_ms": 0.968,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:56",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:56:0",
+      "clock_delta_ms": 0.572,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:59",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:62:0",
+      "clock_delta_ms": 0.741,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:62",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:68:0",
+      "clock_delta_ms": 0.329,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:65",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:74:0",
+      "clock_delta_ms": 0.451,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:68",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:80:0",
+      "clock_delta_ms": 0.098,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:72",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:86:0",
+      "clock_delta_ms": 0.136,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "SERVFAIL",
+        "same": false
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:76",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:88:0",
+      "clock_delta_ms": 0.286,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:80",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:94:0",
+      "clock_delta_ms": 0.016,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:83",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:100:0",
+      "clock_delta_ms": 0.173,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:86",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:106:0",
+      "clock_delta_ms": 0.747,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:89",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:112:0",
+      "clock_delta_ms": 0.769,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:92",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:118:0",
+      "clock_delta_ms": 0.372,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:95",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:124:0",
+      "clock_delta_ms": 0.138,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:98",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:130:0",
+      "clock_delta_ms": 0.035,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:101",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:136:0",
+      "clock_delta_ms": 0.363,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:104",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:142:0",
+      "clock_delta_ms": 0.898,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:107",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:148:0",
+      "clock_delta_ms": 0.103,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:110",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:154:0",
+      "clock_delta_ms": 0.703,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:113",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:160:0",
+      "clock_delta_ms": 0.785,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:116",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:166:0",
+      "clock_delta_ms": 0.361,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:119",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:172:0",
+      "clock_delta_ms": 0.069,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:123",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:178:0",
+      "clock_delta_ms": 1.222,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:125",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:184:0",
+      "clock_delta_ms": 0.073,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:128",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:190:0",
+      "clock_delta_ms": 0.657,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:131",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:196:0",
+      "clock_delta_ms": 0.229,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:134",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:202:0",
+      "clock_delta_ms": 0.731,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:137",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:208:0",
+      "clock_delta_ms": 0.812,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:140",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:214:0",
+      "clock_delta_ms": 0.429,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:144",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:220:0",
+      "clock_delta_ms": 0.907,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "SERVFAIL",
+        "same": false
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:148",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:222:0",
+      "clock_delta_ms": 0.792,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:151",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:224:0",
+      "clock_delta_ms": 0.856,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:154",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:226:0",
+      "clock_delta_ms": 0.744,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:156",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:228:0",
+      "clock_delta_ms": 0.119,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:158",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:230:0",
+      "clock_delta_ms": 0.606,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:160",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:232:0",
+      "clock_delta_ms": 0.46,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:162",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:234:0",
+      "clock_delta_ms": 0.362,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:164",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:236:0",
+      "clock_delta_ms": 0.141,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:167",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:238:0",
+      "clock_delta_ms": 0.126,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:170",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:240:0",
+      "clock_delta_ms": 0.275,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:173",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:242:0",
+      "clock_delta_ms": 0.287,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:176",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:244:0",
+      "clock_delta_ms": 0.411,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:179",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:250:0",
+      "clock_delta_ms": 0.282,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:182",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:256:0",
+      "clock_delta_ms": 0.028,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:185",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:262:0",
+      "clock_delta_ms": 0.702,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:188",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:268:0",
+      "clock_delta_ms": 0.759,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:191",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:274:0",
+      "clock_delta_ms": 0.465,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:194",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:280:0",
+      "clock_delta_ms": 0.217,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:197",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:282:0",
+      "clock_delta_ms": 0.141,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:200",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:284:0",
+      "clock_delta_ms": 0.508,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:203",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:290:0",
+      "clock_delta_ms": 0.249,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:206",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:296:0",
+      "clock_delta_ms": 0.031,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:209",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:302:0",
+      "clock_delta_ms": 0.697,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:212",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:308:0",
+      "clock_delta_ms": 0.51,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:215",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:314:0",
+      "clock_delta_ms": 0.232,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:218",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:320:0",
+      "clock_delta_ms": 0.316,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:221",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:326:0",
+      "clock_delta_ms": 0.029,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:224",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:332:0",
+      "clock_delta_ms": 0.513,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:227",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:338:0",
+      "clock_delta_ms": 0.253,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:230",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:344:0",
+      "clock_delta_ms": 0.579,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:233",
+      "log_message": "Answer",
+      "reported_cache_hit": false,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:350:0",
+      "clock_delta_ms": 0.679,
+      "clock_uncertainty_known": false,
+      "rcode_comparison": {
+        "reported": "NOERROR",
+        "wire": "NOERROR",
+        "same": true
+      }
+    }
+  ],
+  "reported_packet_cache_hits": [
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:37",
+      "log_message": "Question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:14:0",
+      "clock_delta_ms": 0.486,
+      "clock_uncertainty_known": false
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:38",
+      "log_message": "TCP question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:20:0",
+      "clock_delta_ms": 0.456,
+      "clock_uncertainty_known": false
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:49",
+      "log_message": "Question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:38:0",
+      "clock_delta_ms": 0.355,
+      "clock_uncertainty_known": false
+    },
+    {
+      "log_event_id": "recursor-log:5d6fc8c80c7a01be:50",
+      "log_message": "TCP question answered from packet cache",
+      "reported_cache_hit": true,
+      "status": "matched",
+      "pcap_event_id": "pcap:3bed222a415f1985:44:0",
+      "clock_delta_ms": 0.201,
+      "clock_uncertainty_known": false
+    }
+  ],
+  "unmatched_pcap_response_ids": [],
+  "reported_answer_state_changes": [],
+  "timeline": [
+    {
+      "at": "2026-12-07T02:33:09.537000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:4",
+      "qname": null,
+      "qtype": null,
+      "observation": "Processing main YAML settings",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.537000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:5",
+      "qname": null,
+      "qtype": null,
+      "observation": "YAML config found and processed",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.539000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:6",
+      "qname": null,
+      "qtype": null,
+      "observation": "Enabling IPv4 transport for outgoing queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.539000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:7",
+      "qname": null,
+      "qtype": null,
+      "observation": "NOT using IPv6 for outgoing queries - add an IPv6 address (like '::') to query-local-address to enable",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.540000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:8",
+      "qname": null,
+      "qtype": null,
+      "observation": "Processing main YAML settings",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.541000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:10",
+      "qname": null,
+      "qtype": null,
+      "observation": "Setting access control",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.541000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:9",
+      "qname": null,
+      "qtype": null,
+      "observation": "YAML config found and processed",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.547000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:11",
+      "qname": null,
+      "qtype": null,
+      "observation": "Will not send queries to",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.547000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:12",
+      "qname": null,
+      "qtype": null,
+      "observation": "Redirecting queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.547000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:13",
+      "qname": null,
+      "qtype": null,
+      "observation": "Inserting rfc 1918 private space zones",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.548000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:14",
+      "qname": null,
+      "qtype": null,
+      "observation": "Inserting rfc 6303 private space zones",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.548000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:15",
+      "qname": null,
+      "qtype": null,
+      "observation": "Inserting rfc 6761 private space zones",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.548000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:16",
+      "qname": null,
+      "qtype": null,
+      "observation": "Listening for queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.548000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:17",
+      "qname": null,
+      "qtype": null,
+      "observation": "Enabled TCP data-ready filter for (slight) DoS protection",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.548000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:18",
+      "qname": null,
+      "qtype": null,
+      "observation": "Listening for queries",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.548000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:19",
+      "qname": null,
+      "qtype": null,
+      "observation": "Launching worker threads",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.549000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:20",
+      "qname": null,
+      "qtype": null,
+      "observation": "Launching tcpworker threads",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:09.549000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:21",
+      "qname": null,
+      "qtype": null,
+      "observation": "Enabled multiplexer",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:10.441000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:22",
+      "qname": null,
+      "qtype": null,
+      "observation": "Polled security status of version, no known issues reported",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:10.577000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:23",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:10.626000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:24",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:10.676000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:25",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:10.725000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:26",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:12.886000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:27",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:12.935000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:28",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:12.982000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:29",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.079000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:30",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.079638+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:1:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:13.380000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:31",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.380960+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:2:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:13.381000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:32",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:13.382000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:33",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.382000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:34",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.382000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:35",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:13.382080+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:6:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:13.382386+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:8:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:13.448000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:36",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.546000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:37",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question answered from packet cache",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.546219+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:13:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:13.546486+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:14:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:13.547000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:38",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "TCP question answered from packet cache",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.547319+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:18:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:13.547456+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:20:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:13.613000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:39",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.662000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:40",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.709000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:41",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.805000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:42",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:13.805568+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:25:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.013000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:43",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.013000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:44",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.013799+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:26:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.014901+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:30:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.015000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:45",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.118000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:46",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.118000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:47",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.118719+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:32:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.182000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:48",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.395000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:49",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question answered from packet cache",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.395236+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:37:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.395355+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:38:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.396000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:50",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "TCP question answered from packet cache",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.396090+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:42:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.396201+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:44:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.397000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:51",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.397000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:52",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.397000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:53",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.397738+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:49:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.397968+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:50:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.398000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:54",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.398000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:55",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.398000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:56",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.398390+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:54:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.398572+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:56:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.399000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:57",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.399000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:58",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.399000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:59",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.399538+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:61:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.399741+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:62:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.400000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:60",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.400000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:61",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.400000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:62",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.400174+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:66:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.400329+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:68:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.401000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:63",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.401000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:64",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.401000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:65",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.401000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:66",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.401276+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:73:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.401451+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:74:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.401867+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:78:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.402000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:67",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.402000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:68",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.402098+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:80:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.403000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:69",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.403118+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:85:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.489000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:70",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.489000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:71",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.489000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:72",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T02:33:14.489136+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:86:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "SERVFAIL"
+    },
+    {
+      "at": "2026-12-07T02:33:14.490000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:73",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.490000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:74",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.490000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:75",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.490000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:76",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T02:33:14.490000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:77",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.490000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:78",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.490000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:79",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.490090+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:87:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.490286+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:88:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.490785+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:92:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.491000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:80",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T02:33:14.491016+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:94:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.492000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:81",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.492000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:82",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.492000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:83",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.492000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:84",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.492000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:85",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.492000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:86",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.492058+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:99:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.492173+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:100:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.492556+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:104:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.492747+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:106:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.493000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:87",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.493000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:88",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.493000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:89",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.493583+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:111:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.493769+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:112:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.494000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:90",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.494000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:91",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.494000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:92",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.494203+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:116:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.494372+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:118:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.495000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:93",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.495345+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:123:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.670000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:94",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.670000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:95",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.670000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:96",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.670000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:97",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.670138+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:124:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.670834+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:128:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.671000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:98",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.671035+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:130:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.672000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:100",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.672000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:101",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.672000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:102",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.672000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:103",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.672000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:104",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.672000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:99",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.672239+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:135:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.672363+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:136:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.672755+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:140:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.672898+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:142:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.673000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:105",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.673919+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:147:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.674000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:106",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.674000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:107",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.674000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:108",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.674000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:109",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.674000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:110",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.674103+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:148:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.674544+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:152:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.674703+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:154:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.675000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:111",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.675000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:112",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.675000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:113",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.675638+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:159:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.675785+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:160:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.676000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:114",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.676000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:115",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.676000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:116",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.676210+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:164:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.676361+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:166:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.677000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:117",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.677595+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:171:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.772000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:118",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.772931+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:172:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.773000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:119",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.773000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:120",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.773000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:121",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.773555+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:176:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.773778+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:178:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.774000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:122",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.774930+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:181:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.775000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:123",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.775000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:124",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.775000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:125",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.775000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:126",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.775000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:127",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.775000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:128",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.775073+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:184:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.775526+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:188:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.775657+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:190:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.777000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:129",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.777000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:130",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.777000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:131",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.777000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:132",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.777000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:133",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.777000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:134",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.777069+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:195:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.777229+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:196:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.777605+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:200:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.777731+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:202:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.778000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:135",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.778000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:136",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.778000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:137",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.778630+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:207:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.778812+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:208:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.779000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:138",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.779000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:139",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.779000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:140",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.779247+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:212:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.779429+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:214:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.780000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:141",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.780700+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:219:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.835000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:142",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.835000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:143",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.835000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:144",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T02:33:14.835907+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:220:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "SERVFAIL"
+    },
+    {
+      "at": "2026-12-07T02:33:14.836000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:145",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.836000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:146",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Validates as Bogus",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.836000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:147",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Sending out SERVFAIL because recursor or query demands it for Bogus results",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.836000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:148",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "Answer",
+      "validation_state_reported": "Bogus - No valid RRSIG"
+    },
+    {
+      "at": "2026-12-07T02:33:14.836636+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:221:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.836792+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:222:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "A",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.837000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:149",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.837000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:150",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.837000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:151",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.837709+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:223:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.837856+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:224:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:14.838000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:152",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.838000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:153",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:14.838000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:154",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:14.838563+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:225:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:14.838744+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:226:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.133935+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:227:0",
+      "qname": ".",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.134000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:155",
+      "qname": ".",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.134000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:156",
+      "qname": ".",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.134119+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:228:0",
+      "qname": ".",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.135000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:157",
+      "qname": "dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.135000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:158",
+      "qname": "dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.135520+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:229:0",
+      "qname": "dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.135606+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:230:0",
+      "qname": "dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.136000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:159",
+      "qname": "dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.136000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:160",
+      "qname": "dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.136366+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:231:0",
+      "qname": "dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.136460+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:232:0",
+      "qname": "dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.137000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:161",
+      "qname": "dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.137000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:162",
+      "qname": "dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.137256+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:233:0",
+      "qname": "dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.137362+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:234:0",
+      "qname": "dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.138000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:163",
+      "qname": "dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.138000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:164",
+      "qname": "dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.138000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:165",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.138061+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:235:0",
+      "qname": "dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.138141+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:236:0",
+      "qname": "dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.138916+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:237:0",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.139000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:166",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.139000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:167",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.139000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:168",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.139126+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:238:0",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.139814+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:239:0",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.151000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:169",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.151000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:170",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.151275+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:240:0",
+      "qname": "alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.152000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:171",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.152000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:172",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.152000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:173",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.152119+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:241:0",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.152287+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:242:0",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.153000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:174",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.153011+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:243:0",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.165000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:175",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.165589+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:244:0",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.166000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:176",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.166000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:177",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.166000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:178",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.166000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:179",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.166084+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:248:0",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.166282+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:250:0",
+      "qname": "mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.167000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:180",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.167338+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:255:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.182000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:181",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.182972+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:256:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.183000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:182",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.183000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:183",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.183000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:184",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.183000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:185",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.183504+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:260:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.183702+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:262:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.184000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:186",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.184666+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:267:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.202000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:187",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.202000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:188",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.202759+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:268:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.203000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:189",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.203000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:190",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.203000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:191",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.203261+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:272:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.203465+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:274:0",
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.204000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:192",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.204752+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:279:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.216000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:193",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.216000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:194",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.216217+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:280:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.217000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:195",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.217074+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:281:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.233000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:196",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.233000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:197",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.233141+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:282:0",
+      "qname": "invalid.alg13.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.234000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:198",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.234063+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:283:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.253000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:199",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.253000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:200",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.253508+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:284:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.254000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:201",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.254000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:202",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.254000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:203",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.254058+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:288:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.254249+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:290:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.255000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:204",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.255071+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:295:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.267000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:205",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.268000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:206",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.268000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:207",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.268000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:208",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.268000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:209",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.268031+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:296:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.268518+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:300:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.268697+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:302:0",
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.269000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:210",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.269700+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:307:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.289000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:211",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.289000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:212",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.289510+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:308:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.290000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:213",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.290000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:214",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.290000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:215",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.290073+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:312:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.290232+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:314:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.291000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:216",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.291222+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:319:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.306000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:217",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.306000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:218",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.306000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:219",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.306000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:220",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.306316+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:320:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.306785+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:324:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.307000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:221",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.307029+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:326:0",
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.308000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:222",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.308326+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:331:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.323000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:223",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.323000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:224",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.323513+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:332:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.324000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:225",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.324000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:226",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.324000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:227",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.324080+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:336:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.324253+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:338:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DS",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.325000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:228",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.325147+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:343:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.341000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:229",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.341000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:230",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.341579+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:344:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.342000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:231",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Question",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.342000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:232",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Validates Correctly",
+      "validation_state_reported": null
+    },
+    {
+      "at": "2026-12-07T02:33:15.342126+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:348:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "query"
+    },
+    {
+      "at": "2026-12-07T02:33:15.342321+00:00",
+      "source_kind": "pcap",
+      "event_id": "pcap:3bed222a415f1985:350:0",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "NOERROR"
+    },
+    {
+      "at": "2026-12-07T02:33:15.343000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:233",
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "qtype": "DNSKEY",
+      "observation": "Answer",
+      "validation_state_reported": "Secure"
+    },
+    {
+      "at": "2026-12-07T02:33:15.632000+00:00",
+      "source_kind": "recursor_log",
+      "event_id": "recursor-log:5d6fc8c80c7a01be:234",
+      "qname": null,
+      "qtype": null,
+      "observation": "Received rec_control command via control socket",
+      "validation_state_reported": null
+    }
+  ],
+  "limits": [
+    "A matched log line is a correlation of two observations, not proof of the resolver's cryptographic path.",
+    "PowerDNS may log an underlying NOERROR answer with Bogus validation while emitting SERVFAIL to the client; retain both rcodes.",
+    "Packet-cache hit messages are resolver-reported events; corroborate them with counter changes and packet evidence.",
+    "Successive per-answer validationState values do not establish a persistent zone state, key rollover, or cache event.",
+    "An absent log or upstream packet cannot prove a cache hit or skipped validation.",
+    "Clock uncertainty is unknown unless supplied for both sources; event ordering across hosts may be uncertain."
+  ]
+}

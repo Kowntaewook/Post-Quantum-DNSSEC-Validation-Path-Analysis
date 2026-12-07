@@ -159,3 +159,14 @@ experiment. Separate upstream CD=1/DO=1 packets and signed raw answers guard
 against mistaking Cloudflare's own `SERVFAIL` for local rejection of a bogus
 signature. The public zones cannot be changed by this lab to test an
 authoritative rollover or timed signature mutation.
+
+The archived [2026-12-07 Recursor run](measurements/2026-12-07-recursor-run-47736295446/)
+passed all 12 evidence checks. Its `assessment.json` records the five-zone
+outcomes and independently verified signatures; its manifest hashes every raw
+and derived file. During the warm valid-PQ query, the packet-cache hit counter
+rose by 2 (UDP and TCP), while outgoing queries and DNSSEC validations did not
+increase. After the subtree wipe, cache misses rose by 2, outgoing queries by
+19, and DNSSEC validations by 2. Both bogus controls had correlated upstream
+CD=1/DO=1 signed answers and joined local Bogus-log to client-SERVFAIL events.
+The image is executed by SHA-256 digest; the run records Recursor 5.5.0 RC1,
+OpenSSL 3.5.9, and root trust anchor tag 38696.
