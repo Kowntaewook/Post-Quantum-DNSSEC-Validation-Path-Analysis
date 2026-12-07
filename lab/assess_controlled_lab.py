@@ -136,6 +136,7 @@ def assess(directory: Path) -> dict:
     log = json.loads((directory / "recursor-log-events.json").read_text())
     joined = json.loads((directory / "joined.json").read_text())
     auth = _authority_events(directory / "authority-events.jsonl")
+    trace_lines = (directory / "trace.log").read_text().splitlines()
     config = (directory / "recursor.yml").read_text()
     before = _stats(directory / "stats-before.txt")
     after = _stats(directory / "stats-after.txt")
@@ -154,6 +155,15 @@ def assess(directory: Path) -> dict:
     secure_ids = {case_id for case_id, case in validation["cases"].items()
                   if case["has_valid_signature"]}
     bogus_ids = expected_ids - secure_ids
+    trace_failure_evidence = {}
+    for case_id in bogus_ids:
+        name = metadata["cases"][case_id]["qname"].rstrip(".") + ": "
+        lines = [line for line in trace_lines if name in line]
+        trace_failure_evidence[case_id] = {
+            "expired_signature_lines": sum("Signature is expired" in line for line in lines),
+            "bad_signature_lines": sum("signature invalid" in line for line in lines),
+            "generic_bogus_lines": sum("Bogus - No valid RRSIG" in line for line in lines),
+        }
     validators = {case_id: observed.get((case_id, "validator")) for case_id in expected_ids}
     evidence = {case_id: observed.get((case_id, "answer_evidence")) for case_id in expected_ids}
     logs_by_id = {event["event_id"]: event for event in log["events"]}
@@ -194,6 +204,14 @@ def assess(directory: Path) -> dict:
                                                     and event["qtype"] == "A" for event in auth),
         "bogus_logged_and_correlated": {metadata["cases"][case_id]["qname"] for case_id in bogus_ids}
                                        <= matched_bogus_servfail,
+        "distinct_signature_failures_visible_in_trace": all(
+            all(count > 0 for count in item.values())
+            for item in trace_failure_evidence.values()),
+        "structured_log_uses_generic_bogus_state": all(
+            any(event.get("qname") == metadata["cases"][case_id]["qname"]
+                and event.get("validation_state_reported") == "Bogus - No valid RRSIG"
+                for event in log["events"])
+            for case_id in bogus_ids),
     }
     return {"kind": "controlled-mixed-dnssec-lab-assessment", "schema_version": 1,
             "checks": checks, "signature_verification": validation,
@@ -202,6 +220,7 @@ def assess(directory: Path) -> dict:
                                 for case_id in sorted(expected_ids)},
             "authority_event_count": len(auth), "recursor_log_event_count": len(log["events"]),
             "cache_counter_changes": cache_deltas,
+            "trace_failure_evidence": trace_failure_evidence,
             "limits": ["A local DS trust anchor replaces a public parent delegation in this experiment.",
                        "The packet cache is disabled and the controlled zone's record-cache subtree is wiped before each probe; other internal cache entries may persist.",
                        "AD/SERVFAIL, upstream wire and Recursor logs do not expose the Recursor's exact internal signature path.",

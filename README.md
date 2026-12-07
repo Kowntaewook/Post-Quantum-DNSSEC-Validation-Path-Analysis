@@ -206,3 +206,8 @@ client query. Client and authority PCAPs, authoritative wire records, Recursor
 logs, and correlation output are saved as workflow artifacts. This can show
 whether the resolver accepts any valid signature and what error it reports
 when both fail, but it cannot prove the exact order of its internal checks.
+In the observed run, the detailed trace included both an expired-signature
+message and an invalid-signature message for each double-failure case. The
+structured validation log reported the same generic `Bogus - No valid RRSIG`
+state for both, with client `SERVFAIL`. The trace is an observation from this
+Recursor version and run; it is not a stable promise about evaluation order.
