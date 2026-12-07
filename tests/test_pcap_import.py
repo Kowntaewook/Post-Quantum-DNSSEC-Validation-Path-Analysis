@@ -77,3 +77,17 @@ def test_cli_import_pcap(tmp_path):
         "--output", str(output),
     ]) == 0
     assert len(json.loads(output.read_text())["events"]) == 4
+
+
+def test_nonstandard_dns_port_requires_decode_as(tmp_path):
+    source = FIXTURES / "udp-query-5353.pcap"
+    assert import_pcap(str(source), "client", "synthetic UTC clock")["events"] == []
+    output = tmp_path / "port-5353.json"
+    assert main([
+        "import-pcap", str(source), "--vantage", "client",
+        "--clock-source", "synthetic UTC clock", "--dns-port", "5353",
+        "--output", str(output),
+    ]) == 0
+    imported = json.loads(output.read_text())
+    assert imported["source"]["dns_port"] == 5353
+    assert [event["qname"] for event in imported["events"]] == ["valid.mldsa44.dnstest.dev."]

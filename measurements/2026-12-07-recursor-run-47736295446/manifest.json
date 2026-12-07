@@ -1,0 +1,165 @@
+{
+  "source_run": "https://github.com/Kowntaewook/Post-Quantum-DNSSEC-Validation-Path-Analysis/actions/runs/47736295446",
+  "source_commit": "f98316e5f60457465336ef4884a446c6a699be1d",
+  "artifact_id": 16024200624,
+  "artifact_sha256": "f67b0349bd36a1991fff4b81cded2c495aa509486cad55b44636352258ffe906",
+  "capture_vantage": "GitHub Actions runner; client loopback and eth0 upstream",
+  "clock_source": "github-runner-system-clock",
+  "clock_uncertainty_ms": null,
+  "resolver": "127.0.0.1:5300",
+  "upstream_forwarder": "1.1.1.1:53",
+  "files": {
+    "assessment.json": {
+      "sha256": "544d86278c151c5493f80192902181b7abd18d0c5fd2478c71a5d2f9fd084881",
+      "bytes": 3875
+    },
+    "cache-cold-after-wipe.json": {
+      "sha256": "6a35706c7e63c86c306f300eb8c9e9d168d221159e9e295055418392f0bff486",
+      "bytes": 9519
+    },
+    "cache-cold.json": {
+      "sha256": "2f8df32005285e88e473c6b64542fc3be0e4e243910569f35a1586c6b0f98ef8",
+      "bytes": 9505
+    },
+    "cache-warm.json": {
+      "sha256": "05b68b3616d91a580df4deb3f64e6afc7ef6de34ace1db7a0797b0e9c55bfb37",
+      "bytes": 9504
+    },
+    "client-events.json": {
+      "sha256": "40731bf6d396740d25a5cc39f05f5556122dfc0a75dca7eb5557ac655e904634",
+      "bytes": 484899
+    },
+    "client-tcpdump.log": {
+      "sha256": "8db54edb74b680f0db051ab0ab6806e5e9a98ca4c19113ef5584a60c5263c47e",
+      "bytes": 237
+    },
+    "client.pcap": {
+      "sha256": "3bed222a415f19853ee4945960394e41d4d833536b78d4b274f543b3cc492e38",
+      "bytes": 120016
+    },
+    "container-id.txt": {
+      "sha256": "44507ed6e5df999b9709f971cd08ff0c7eb402f479fd74f151f5e1a64d2069e6",
+      "bytes": 65
+    },
+    "dnssec-algorithms.txt": {
+      "sha256": "1995086f87ffa26c42ac9e06b5c43c09255c0de2c98663d7f212ce382a19d4e5",
+      "bytes": 101
+    },
+    "docker-pull.txt": {
+      "sha256": "aa5c0aa3c743dde5f0287917ce5234cc97509879599e251ba7b77e4a49c270ed",
+      "bytes": 1571
+    },
+    "image-digests.json": {
+      "sha256": "21b4c48ae5eeaee9aab14b582b3cbd742779c516138143529fc428178144b976",
+      "bytes": 102
+    },
+    "joined.json": {
+      "sha256": "c55d17200d86488b86083d0e4379dc6198c23307538ee9a0c82afeabb6a36d8b",
+      "bytes": 131656
+    },
+    "linked-crypto.txt": {
+      "sha256": "a0fd5512fbec8d3a186f8483820ee8ed206a90e3f3682791e6fb1de7e96e0841",
+      "bytes": 148
+    },
+    "openssl-version.txt": {
+      "sha256": "ce02e695a9cdef937642d2397d874af20e0dbca21e9f43e0395d6809813a0547",
+      "bytes": 63
+    },
+    "recursor-chain-verification.json": {
+      "sha256": "c045d2fa5adbaaa61528659d021235b32b62dff13cfed8c38745edd20a3cbb3d",
+      "bytes": 7000
+    },
+    "recursor-chain.json": {
+      "sha256": "f2cd24d3febc71b3ee38ce5849989225c5ec81fdd0ce8533486fea5217f3efe5",
+      "bytes": 150514
+    },
+    "recursor-log-events.json": {
+      "sha256": "6f0084fc179dd51faf056ea2fa725bb3c332bd7fe45123e93d3ac698802063b2",
+      "bytes": 320258
+    },
+    "recursor-ping.txt": {
+      "sha256": "fe3915121dfaf948e04fe4f1b50fe49e11517434abf6d55736ab0fb7165cda26",
+      "bytes": 49
+    },
+    "recursor-probe.json": {
+      "sha256": "870fd223e55800b7cf729a2d27bfe844d9b1802e908a60027c8d5019101bac68",
+      "bytes": 183568
+    },
+    "recursor-report.json": {
+      "sha256": "beb4dc3a3eb1e7a802c240601442b24d37632bd26dcf800969d33cd56258d6bd",
+      "bytes": 4285
+    },
+    "recursor-version.txt": {
+      "sha256": "62c05ce9a075cd247d18efc64d2d2cfc10e5c84d60cb12bf28774bd026605d81",
+      "bytes": 10
+    },
+    "recursor.log": {
+      "sha256": "5d6fc8c80c7a01be15da823b29f3750be04eeb6082f73f2c46f655d36dad886a",
+      "bytes": 70207
+    },
+    "recursor.yml": {
+      "sha256": "dc954e5cc11b7c1431b5fc8315f7cb920571867b8405275d0139667aeacd4d2d",
+      "bytes": 423
+    },
+    "stats-after-cold.txt": {
+      "sha256": "210acfbafcf3350a09012579130743cb1750be7ad7165f1952f7cf3519f44fc9",
+      "bytes": 5080
+    },
+    "stats-after-recold.txt": {
+      "sha256": "62f72faad179246263b30603bed7e44c9ad69fe742fb60ecf94c885d2af7835d",
+      "bytes": 5084
+    },
+    "stats-after-warm.txt": {
+      "sha256": "2999e3d0df8bf8f24e1aad4e1eddd6a90d5bafa86aaa07554bc07766194b4cb9",
+      "bytes": 5079
+    },
+    "stats-after-wipe.txt": {
+      "sha256": "6a0b29dd2adc9f57863594a5252e38dc34aa19c8f69f797bf8b08da8cb4b9542",
+      "bytes": 5080
+    },
+    "stats-before.txt": {
+      "sha256": "30d96973e3dae059fd53e204f321dd9054c7ffe9ad1be9a0283432578ff5bc55",
+      "bytes": 5071
+    },
+    "trace-command.txt": {
+      "sha256": "692d351852c9df3ddc64471c225ab54465d41304366bd1139165e27c8fb03278",
+      "bytes": 12
+    },
+    "trace-stop.txt": {
+      "sha256": "e56d9b0f3d58e0ba65ff7816c11da896a5b4da5ecf46d65cabed6b48ae8cb5dd",
+      "bytes": 24
+    },
+    "trace.log": {
+      "sha256": "9203f4bdc24923bc94c7e9456ce2155850c94b774e0a150279e46e085c13dd88",
+      "bytes": 474895
+    },
+    "trust-anchors.txt": {
+      "sha256": "e19a05a405419a82909ab3838524eee125ce7252700cbc73227c464bd00f0675",
+      "bytes": 182
+    },
+    "upstream-events.json": {
+      "sha256": "97a89851407fe0c79dda0fa7c20e9bae4a45d9e7fbbaede6eb6d02d04038f671",
+      "bytes": 556390
+    },
+    "upstream-interface.txt": {
+      "sha256": "cf9519d27d624823996bd138767fc5f0eb4c8737fd0cad90895c9ccfb93a1e4d",
+      "bytes": 5
+    },
+    "upstream-tcpdump.log": {
+      "sha256": "fbf71dc1e470a52c87cfdbd914ea16136c8421233a697e289008a84b7d714133",
+      "bytes": 239
+    },
+    "upstream.pcap": {
+      "sha256": "f69bb2f7295158e21961fe3002047adc05b702eec336b889a781fa3dd6979b72",
+      "bytes": 123549
+    },
+    "wipe-after-warm.txt": {
+      "sha256": "49aa7cba66162dea848b3128764d701ae1d4812d79511e472b3e033fcfe670fc",
+      "bytes": 47
+    },
+    "wipe-before.txt": {
+      "sha256": "0b4310f63113561b81f073bdd4fb2fb05e722010c0bde289d08c209a9f39f40c",
+      "bytes": 47
+    }
+  }
+}

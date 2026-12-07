@@ -116,8 +116,9 @@ added to the capture host's timestamp; unknown clock uncertainty remains
 unknown. Client-side captures cannot expose a remote resolver's cache or
 internal DNSSEC decision. DNS over TLS and HTTPS is outside this importer.
 
-For a controlled PowerDNS Recursor, import its structured `Question` and
-`Answer` log lines and correlate them with a client or downstream PCAP:
+For a controlled PowerDNS Recursor, import its structured `Question`,
+`Answer`, and packet-cache hit log lines and correlate them with a client or
+downstream PCAP:
 
 ```sh
 pqdnssec import-recursor-log recursor.log --resolver-id lab-1 \
@@ -134,3 +135,38 @@ validation-state reports for the same client IP. These are not persistent
 zone-state or cache transitions. A reported `Secure` state is not an
 independent signature check. A missing trace does not prove a cache hit;
 PowerDNS may answer from its packet cache without producing that trace.
+An `Answer` log can report the underlying `NOERROR` data and a `Bogus`
+validation state while the client receives `SERVFAIL`; the join preserves
+both codes when endpoint, question, port, and time match.
+
+## Live Recursor experiment
+
+Run the manual `Verify and measure DNSSEC` GitHub workflow with
+`mode=recursor`. It starts the pinned PowerDNS Recursor 5.5 RC1 image on an
+isolated loopback listener, validates DNSSEC locally, and uses 1.1.1.1 as a
+recursive forwarder. The run records the image digest, linked OpenSSL version,
+algorithm list, root trust anchors, configuration, raw log/trace, client and
+upstream PCAPs, cache counters, and every query's wire response. The importer
+uses `--dns-port 5300` to decode the local DNS listener.
+
+The cache sequence wipes the `dnstest.dev` subtree, queries the valid PQ name,
+repeats it within its TTL, wipes the subtree again, and queries it once more.
+The assessment requires the warm query to have an explicit PowerDNS packet-cache
+log event, a hit-counter increase, and no additional upstream query or DNSSEC
+validation. After the second wipe it requires renewed misses, upstream queries,
+and validations. Ancestor cache entries may remain; this is a subtree-wipe
+experiment. Separate upstream CD=1/DO=1 packets and signed raw answers guard
+against mistaking Cloudflare's own `SERVFAIL` for local rejection of a bogus
+signature. The public zones cannot be changed by this lab to test an
+authoritative rollover or timed signature mutation.
+
+The archived [2026-12-07 Recursor run](measurements/2026-12-07-recursor-run-47736295446/)
+passed all 12 evidence checks. Its `assessment.json` records the five-zone
+outcomes and independently verified signatures; its manifest hashes every raw
+and derived file. During the warm valid-PQ query, the packet-cache hit counter
+rose by 2 (UDP and TCP), while outgoing queries and DNSSEC validations did not
+increase. After the subtree wipe, cache misses rose by 2, outgoing queries by
+19, and DNSSEC validations by 2. Both bogus controls had correlated upstream
+CD=1/DO=1 signed answers and joined local Bogus-log to client-SERVFAIL events.
+The image is executed by SHA-256 digest; the run records Recursor 5.5.0 RC1,
+OpenSSL 3.5.9, and root trust anchor tag 38696.

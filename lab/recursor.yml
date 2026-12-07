@@ -1,0 +1,24 @@
+# Isolated client listener; recursive upstream is recorded and separately captured.
+incoming:
+  listen:
+    - 127.0.0.1:5300
+  allow_from:
+    - 127.0.0.1/32
+
+recursor:
+  forward_zones_recurse:
+    - zone: .
+      forwarders:
+        - 1.1.1.1
+
+dnssec:
+  validation: validate
+  log_bogus: true
+  max_rrsigs_per_record: 8
+  x_dnssec_names:
+    - dnstest.dev
+
+logging:
+  quiet: false
+  loglevel: 6
+  structured_logging: true

@@ -6,6 +6,14 @@ from collections import Counter
 from datetime import datetime
 
 
+ANSWER_MESSAGES = {
+    "Answer",
+    "Question answered from packet cache",
+    "TCP question answered from packet cache",
+}
+CACHE_HIT_MESSAGES = ANSWER_MESSAGES - {"Answer"}
+
+
 def _difference_ms(left: str, right: str) -> float:
     return round(
         abs((datetime.fromisoformat(left) - datetime.fromisoformat(right)).total_seconds()) * 1000,
@@ -34,9 +42,14 @@ def join_evidence(pcap: dict, recursor_log: dict, window_ms: float = 1000) -> di
     ]
     links = []
     for log_event in recursor_log["events"]:
-        if log_event["message"] != "Answer":
+        if log_event["message"] not in ANSWER_MESSAGES:
             continue
-        link = {"log_event_id": log_event["event_id"], "status": "unmatched"}
+        link = {
+            "log_event_id": log_event["event_id"],
+            "log_message": log_event["message"],
+            "reported_cache_hit": log_event["message"] in CACHE_HIT_MESSAGES,
+            "status": "unmatched",
+        }
         if not all(
             log_event.get(field)
             for field in ("qname", "qtype", "transport", "client_ip", "client_port")
@@ -52,7 +65,6 @@ def join_evidence(pcap: dict, recursor_log: dict, window_ms: float = 1000) -> di
             and event["transport"] == log_event["transport"]
             and event["dst_ip"] == log_event["client_ip"]
             and event["dst_port"] == log_event["client_port"]
-            and (log_event["rcode"] is None or event["dns_summary"]["rcode"] == log_event["rcode"])
             and _difference_ms(event["observed_at_utc"], log_event["observed_at_utc"])
             <= effective_window
         ]
@@ -64,6 +76,12 @@ def join_evidence(pcap: dict, recursor_log: dict, window_ms: float = 1000) -> di
                 clock_delta_ms=_difference_ms(event["observed_at_utc"], log_event["observed_at_utc"]),
                 clock_uncertainty_known=uncertainty_known,
             )
+            if log_event["rcode"] is not None:
+                link["rcode_comparison"] = {
+                    "reported": log_event["rcode"],
+                    "wire": event["dns_summary"]["rcode"],
+                    "same": log_event["rcode"] == event["dns_summary"]["rcode"],
+                }
         elif len(candidates) > 1:
             link.update(status="ambiguous", pcap_event_ids=[e["event_id"] for e in candidates])
         links.append(link)
@@ -140,6 +158,9 @@ def join_evidence(pcap: dict, recursor_log: dict, window_ms: float = 1000) -> di
         "join_window_ms": window_ms,
         "clock_uncertainty_known": uncertainty_known,
         "links": links,
+        "reported_packet_cache_hits": [
+            link for link in links if link["reported_cache_hit"]
+        ],
         "unmatched_pcap_response_ids": [
             event["event_id"] for event in responses if event["event_id"] not in matched_pcap_ids
         ],
@@ -147,6 +168,8 @@ def join_evidence(pcap: dict, recursor_log: dict, window_ms: float = 1000) -> di
         "timeline": timeline,
         "limits": [
             "A matched log line is a correlation of two observations, not proof of the resolver's cryptographic path.",
+            "PowerDNS may log an underlying NOERROR answer with Bogus validation while emitting SERVFAIL to the client; retain both rcodes.",
+            "Packet-cache hit messages are resolver-reported events; corroborate them with counter changes and packet evidence.",
             "Successive per-answer validationState values do not establish a persistent zone state, key rollover, or cache event.",
             "An absent log or upstream packet cannot prove a cache hit or skipped validation.",
             "Clock uncertainty is unknown unless supplied for both sources; event ordering across hosts may be uncertain.",

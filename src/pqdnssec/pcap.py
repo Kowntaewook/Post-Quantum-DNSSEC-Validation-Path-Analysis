@@ -48,7 +48,7 @@ def _parse_time(value: str, offset_ms: float) -> str:
     return (timestamp.astimezone(timezone.utc) + timedelta(milliseconds=offset_ms)).isoformat()
 
 
-def _run_tshark(pcap_bytes: bytes, output_format: str, binary: str) -> list[dict]:
+def _run_tshark(pcap_bytes: bytes, output_format: str, binary: str, dns_port: int) -> list[dict]:
     command = [
         binary,
         "-r", "-",
@@ -57,6 +57,8 @@ def _run_tshark(pcap_bytes: bytes, output_format: str, binary: str) -> list[dict
         "-T", output_format,
         "--no-duplicate-keys",
     ]
+    if dns_port != 53:
+        command.extend(["-d", f"udp.port=={dns_port},dns", "-d", f"tcp.port=={dns_port},dns"])
     try:
         process = subprocess.run(command, input=pcap_bytes, capture_output=True, check=True)
     except FileNotFoundError as error:
@@ -144,6 +146,7 @@ def import_pcap(
     clock_offset_ms: float = 0,
     clock_uncertainty_ms: float | None = None,
     tshark: str = "tshark",
+    dns_port: int = 53,
 ) -> dict:
     source = Path(path)
     if not source.is_file():
@@ -152,12 +155,14 @@ def import_pcap(
         raise ValueError("clock uncertainty must be nonnegative")
     if not vantage or not clock_source:
         raise ValueError("capture vantage and clock source are required")
+    if not 1 <= dns_port <= 65535:
+        raise ValueError("DNS port must be between 1 and 65535")
     binary = shutil.which(tshark)
     if binary is None:
         raise ValueError("TShark is required for PCAP import")
     pcap_bytes = source.read_bytes()
-    decoded = _run_tshark(pcap_bytes, "json", binary)
-    raw = _run_tshark(pcap_bytes, "jsonraw", binary)
+    decoded = _run_tshark(pcap_bytes, "json", binary, dns_port)
+    raw = _run_tshark(pcap_bytes, "jsonraw", binary, dns_port)
     if len(decoded) != len(raw):
         raise ValueError("TShark decoded/raw frame counts differ")
     pcap_digest = hashlib.sha256(pcap_bytes).hexdigest()
@@ -256,6 +261,7 @@ def import_pcap(
             "clock_offset_ms": clock_offset_ms,
             "clock_uncertainty_ms": clock_uncertainty_ms,
             "tshark": subprocess.run([binary, "--version"], capture_output=True, text=True, check=True).stdout.splitlines()[0],
+            "dns_port": dns_port,
         },
         "events": events,
         "transactions": transactions,

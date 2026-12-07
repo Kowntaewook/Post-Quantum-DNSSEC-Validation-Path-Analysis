@@ -52,6 +52,29 @@ def test_duplicate_log_answers_remain_ambiguous():
     assert [item["status"] for item in joined["links"][:2]] == ["ambiguous", "ambiguous"]
 
 
+def test_bogus_log_rcode_and_wire_rcode_are_preserved():
+    pcap, log = _sources()
+    log["events"] = [copy.deepcopy(log["events"][1])]
+    pcap["events"][3]["dns_summary"]["rcode"] = "SERVFAIL"
+    log["events"][0]["rcode"] = "NOERROR"
+    log["events"][0]["validation_state_reported"] = "Bogus"
+    joined = join_evidence(pcap, log, window_ms=100)
+    assert joined["links"][0]["status"] == "matched"
+    assert joined["links"][0]["rcode_comparison"] == {
+        "reported": "NOERROR", "wire": "SERVFAIL", "same": False,
+    }
+
+
+def test_explicit_packet_cache_log_matches_response():
+    pcap, log = _sources()
+    log["events"] = [copy.deepcopy(log["events"][1])]
+    log["events"][0]["message"] = "TCP question answered from packet cache"
+    log["events"][0]["rcode"] = None
+    joined = join_evidence(pcap, log, window_ms=100)
+    assert joined["links"][0]["status"] == "matched"
+    assert joined["reported_packet_cache_hits"][0]["reported_cache_hit"] is True
+
+
 def test_cli_import_log_and_join(tmp_path):
     pcap_path = tmp_path / "pcap.json"
     log_path = tmp_path / "log.json"

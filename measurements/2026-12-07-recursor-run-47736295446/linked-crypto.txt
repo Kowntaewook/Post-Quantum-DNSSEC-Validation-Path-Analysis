@@ -1,0 +1,2 @@
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007fbe70923000)
+	libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007fbe70658000)

@@ -81,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     pcap.add_argument("--clock-offset-ms", type=float, default=0)
     pcap.add_argument("--clock-uncertainty-ms", type=float)
     pcap.add_argument("--tshark", default="tshark")
+    pcap.add_argument("--dns-port", type=int, default=53, help="decode DNS on this TCP/UDP port")
     pcap.add_argument("--output", required=True)
     recursor = commands.add_parser("import-recursor-log", help="import PowerDNS Recursor structured logs")
     recursor.add_argument("log")
@@ -122,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.clock_offset_ms,
                 args.clock_uncertainty_ms,
                 args.tshark,
+                args.dns_port,
             )
             _write_json(args.output, imported)
             print(
@@ -147,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
                 _read_json(args.pcap_events), _read_json(args.recursor_events), args.window_ms
             )
             _write_json(args.output, result)
-            print(f"Joined {len(result['links'])} Recursor answers: {args.output}")
+            print(f"Joined {len(result['links'])} Recursor answer/cache events: {args.output}")
             return 0
         elif args.command == "collect-chain":
             result = collect_chain(args.resolver, args.port, args.timeout)
