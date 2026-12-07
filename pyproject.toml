@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqdnssec-path-analysis"
+version = "0.1.0"
+description = "Evidence-based analysis of post-quantum DNSSEC resolver behavior"
+requires-python = ">=3.11"
+dependencies = ["dnspython[dnssec]>=2.9.2,<3"]
+
+[project.scripts]
+pqdnssec = "pqdnssec.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pqdnssec = ["trust_anchors/*.xml", "trust_anchors/*.p7s", "trust_anchors/*.md"]

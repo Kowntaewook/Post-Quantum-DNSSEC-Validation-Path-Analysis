@@ -1,0 +1,12 @@
+{
+  "capture_file": "2026-12-07-cloudflare-1.1.1.1.json",
+  "capture_sha256": "e852a744b05d62747c58ad0eb4ccfcfd2dcebe4daeee24530fc5e9644b4656b0",
+  "capture_time_utc": "2026-12-07T01:52:50.244+00:00",
+  "resolver_destination": "1.1.1.1:53",
+  "vantage": "GitHub-hosted Ubuntu 26.04 runner, Azure eastus2; client-to-recursive traffic only",
+  "clock_uncertainty_ms": null,
+  "source_run": "https://github.com/Kowntaewook/Post-Quantum-DNSSEC-Validation-Path-Analysis/actions/runs/47731833524",
+  "source_head_sha": "1dd40dd73ad2a919b8e224e2366860af97e70aed",
+  "source_artifact_id": 16021739446,
+  "source_artifact_sha256": "6c569277dcbe97552c60661a95b132e1d80f072138e3c3ec9ab2105e56847816"
+}

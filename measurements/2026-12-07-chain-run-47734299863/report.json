@@ -1,0 +1,155 @@
+{
+  "captured_at": "2026-12-07T02:15:35.180+00:00",
+  "resolver": "1.1.1.1",
+  "cases": {
+    "valid_pq": {
+      "qname": "valid.mldsa44.dnstest.dev.",
+      "observed": "NOERROR AD",
+      "rcode": "NOERROR",
+      "ad": true,
+      "candidate_algorithms": [
+        18
+      ],
+      "rrset_fingerprint_sha256": "4d4cb10d98890defe4e9171987254435e085e9712fd9507dffe8950f9e13c764"
+    },
+    "invalid_pq": {
+      "qname": "invalid.mldsa44.dnstest.dev.",
+      "observed": "SERVFAIL",
+      "rcode": "SERVFAIL",
+      "ad": false,
+      "candidate_algorithms": [
+        18
+      ],
+      "rrset_fingerprint_sha256": "c61501ea5b66f3fb26e3d4b4da823083c0dec78b6ae69c4527cf5d67319de42b"
+    },
+    "downgrade": {
+      "qname": "downgrade.mldsa44.dnstest.dev.",
+      "observed": "SERVFAIL",
+      "rcode": "SERVFAIL",
+      "ad": false,
+      "candidate_algorithms": [
+        13,
+        18
+      ],
+      "rrset_fingerprint_sha256": "4ad2da178b065a6c2554651ff0bdb2d05302184df6a70f1a9b5b3cd83ff2d197"
+    },
+    "upgrade": {
+      "qname": "upgrade.mldsa44.dnstest.dev.",
+      "observed": "NOERROR AD",
+      "rcode": "NOERROR",
+      "ad": true,
+      "candidate_algorithms": [
+        13,
+        18
+      ],
+      "rrset_fingerprint_sha256": "1783f879a7f425abf1f1f3d1740f9b48148ebe246e847c3593bc9dbf87100fc2"
+    },
+    "invalid_alg13": {
+      "qname": "invalid.alg13.dnstest.dev.",
+      "observed": "SERVFAIL",
+      "rcode": "SERVFAIL",
+      "ad": false,
+      "candidate_algorithms": [
+        13
+      ],
+      "rrset_fingerprint_sha256": "8bbe8a9791aa722607053e5052d25f860c1e2a37e612a40303e490523f107bd1"
+    }
+  },
+  "transport_events": [
+    {
+      "case_id": "valid_pq",
+      "kind": "validator",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "valid_pq",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "valid_pq",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "valid_pq",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "invalid_pq",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "invalid_pq",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "invalid_pq",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "downgrade",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "downgrade",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "downgrade",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "validator",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "answer_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "ds_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    },
+    {
+      "case_id": "upgrade",
+      "kind": "dnskey_evidence",
+      "reason": "udp_truncated",
+      "tcp_succeeded": true
+    }
+  ],
+  "warnings": [],
+  "findings": {
+    "pq_validation": "ML-DSA-44 validation behavior is consistent with published test-zone controls",
+    "downgrade": "SERVFAIL is consistent with PQ-required policy for the published downgrade test zone",
+    "upgrade": "response is consistent with PQ path acceptance in the upgrade test zone"
+  },
+  "limits": [
+    "Candidate algorithms are structural links, not cryptographic signature verification.",
+    "AD and RCODE show resolver output; wire evidence does not reveal the internal path chosen.",
+    "A resolver's cache, local policy and network interception may affect observed behavior."
+  ]
+}

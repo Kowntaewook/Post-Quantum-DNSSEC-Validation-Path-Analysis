@@ -1,0 +1,38 @@
+{
+  "source_run": "https://github.com/Kowntaewook/Post-Quantum-DNSSEC-Validation-Path-Analysis/actions/runs/47734299863",
+  "source_commit": "20106459cc6fb7f2a0beeddc9505bf104800f723",
+  "artifact_id": 16023425671,
+  "artifact_sha256": "c90d4c62eccdae3b3e8f3581e7093ff4c7d4c6f5f7cbb492d9428cf5cb8778be",
+  "capture_vantage": "GitHub Actions client runner",
+  "resolver": "1.1.1.1",
+  "files": {
+    "chain-verification.json": {
+      "sha256": "9e30c1600a763fb8a322964f6a7a0a1c6adc6e6d5cc09ac351223f0e034574f0",
+      "bytes": 6998
+    },
+    "chain.json": {
+      "sha256": "d77c8b098900b1999771c4ed3c6908e8445fa0934ff375a8c262aaa4c68f175b",
+      "bytes": 150798
+    },
+    "github-actions.json": {
+      "sha256": "8073cba5ebfdcaa9d76a4acf1b84fc68a52978e36296f6d50aefbed8c4296e26",
+      "bytes": 176820
+    },
+    "github-actions.pcap": {
+      "sha256": "e84dd7ff44fa419aed8a399901102016b366cdbeb24138092d7487129d0a700b",
+      "bytes": 208569
+    },
+    "pcap-events.json": {
+      "sha256": "18e53e65318f7536621537034ca631de1e17c1e9dca9e786619ab33dabb2b1c5",
+      "bytes": 480304
+    },
+    "report.json": {
+      "sha256": "41c0a9ad4f61b6ff8d7eb1666aef9877bb01b24fcc511db634028733a64c5cc4",
+      "bytes": 4176
+    },
+    "tcpdump.log": {
+      "sha256": "7553abe1609f158255fa44d2a7ca989d950cc7e033d3cc004624e03724ea49ae",
+      "bytes": 370
+    }
+  }
+}

@@ -1,0 +1,75 @@
+name: Verify and measure DNSSEC
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install
+        run: python -m pip install . pytest
+      - name: Install packet tools
+        run: |
+          if ! command -v tshark >/dev/null || ! command -v tcpdump >/dev/null; then
+            sudo apt-get update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark tcpdump
+          fi
+      - name: Test
+        run: python -m pytest -q
+      - name: Measure Cloudflare resolver
+        run: |
+          mkdir -p evidence
+          sudo tcpdump -U -i any -nn -s 0 -w evidence/github-actions.pcap 'host 1.1.1.1 and port 53' >evidence/tcpdump.log 2>&1 &
+          capture_pid=$!
+          trap 'sudo pkill -INT -x tcpdump 2>/dev/null || true; wait "$capture_pid" || true; sudo chown "$USER" evidence/github-actions.pcap evidence/tcpdump.log 2>/dev/null || true' EXIT
+          sleep 2
+          pqdnssec probe --resolver 1.1.1.1 --output evidence/github-actions.json
+          pqdnssec collect-chain --resolver 1.1.1.1 --output evidence/chain.json
+          sleep 2
+      - name: Save analysis
+        run: pqdnssec analyze evidence/github-actions.json --format json > evidence/report.json
+      - name: Import client-side PCAP
+        run: |
+          pqdnssec import-pcap evidence/github-actions.pcap --vantage client \
+            --clock-source github-runner-system-clock --output evidence/pcap-events.json
+      - name: Verify captured DNSSEC chain
+        run: pqdnssec verify-chain evidence/github-actions.json evidence/chain.json --output evidence/chain-verification.json
+      - name: Require usable measurement evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path('evidence/report.json').read_text())
+          pcap = json.loads(Path('evidence/pcap-events.json').read_text())
+          chain = json.loads(Path('evidence/chain-verification.json').read_text())
+          assert not report['warnings'], report['warnings']
+          assert set(report['cases']) == {
+              'valid_pq', 'invalid_pq', 'downgrade', 'upgrade', 'invalid_alg13'
+          }
+          assert 'consistent' in report['findings']['pq_validation']
+          assert 'PQ-required' in report['findings']['downgrade']
+          assert pcap['events'] and pcap['transactions']
+          assert {'udp', 'tcp'} <= {event['transport'] for event in pcap['events']}
+          assert all(link['state'] == 'valid' for link in chain['links']), chain['links']
+          assert {case_id: case['state'] for case_id, case in chain['cases'].items()} == {
+              'valid_pq': 'valid', 'invalid_pq': 'invalid',
+              'downgrade': 'valid', 'upgrade': 'valid', 'invalid_alg13': 'invalid'
+          }
+          PY
+      - name: Upload measurement evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dnssec-measurement
+          path: evidence/
+          if-no-files-found: warn
