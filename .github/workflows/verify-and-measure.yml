@@ -2,12 +2,19 @@ name: Verify and measure DNSSEC
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Measurement to run
+        type: choice
+        options: [cloudflare, recursor]
+        default: cloudflare
 
 permissions:
   contents: read
 
 jobs:
   verify-and-measure:
+    if: inputs.mode != 'recursor'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -71,5 +78,29 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: dnssec-measurement
+          path: evidence/
+          if-no-files-found: warn
+
+  recursor-lab:
+    if: inputs.mode == 'recursor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install analysis and packet tools
+        run: |
+          python -m pip install .
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark tcpdump
+      - name: Run Recursor experiment
+        run: bash lab/run_recursor_lab.sh
+      - name: Upload raw and derived evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: recursor-lab-evidence
           path: evidence/
           if-no-files-found: warn
