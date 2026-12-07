@@ -73,9 +73,10 @@ network capture are needed for stronger incident attribution. `timeline`
 reports observed transitions without assigning a cause.
 It also compares a fingerprint of DS, DNSKEY, and RRSIG record content while
 ignoring TTL changes caused by normal caching. The active probe examines
-the test-zone delegation and answer records. The PCAP and log importers below
-add packet and reported-resolver observations; none of these commands yet
-reconstructs the full validated chain from the DNS root.
+the test-zone delegation and answer records. `collect-chain` and `verify-chain`
+independently check a sampled root-to-child chain from sequential responses
+gathered within 120 seconds. These responses are not an atomic DNS snapshot.
+The PCAP and log importers below add packet and reported-resolver observations.
 
 This tool queries test zones controlled by another party; their contents can
 change. Always retain the captured evidence when presenting a result.
