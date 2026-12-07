@@ -149,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
                 _read_json(args.pcap_events), _read_json(args.recursor_events), args.window_ms
             )
             _write_json(args.output, result)
-            print(f"Joined {len(result['links'])} Recursor answers: {args.output}")
+            print(f"Joined {len(result['links'])} Recursor answer/cache events: {args.output}")
             return 0
         elif args.command == "collect-chain":
             result = collect_chain(args.resolver, args.port, args.timeout)

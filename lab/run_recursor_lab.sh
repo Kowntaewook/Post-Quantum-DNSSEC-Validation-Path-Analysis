@@ -88,3 +88,4 @@ pqdnssec import-recursor-log evidence/recursor.log --resolver-id github-runner-r
   --clock-source github-runner-system-clock --output evidence/recursor-log-events.json
 pqdnssec join evidence/client-events.json evidence/recursor-log-events.json \
   --window-ms 1000 --output evidence/joined.json
+python lab/assess_recursor_lab.py evidence
